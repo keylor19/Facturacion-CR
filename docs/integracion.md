@@ -1,4 +1,4 @@
-# Guía de integración — API de Facturación Electrónica CR
+# Guía de integración — API de Conta Abi
 
 Esta guía es para el equipo técnico que conecta un sistema (POS, ERP,
 e-commerce, app) a la API para emitir comprobantes electrónicos ante

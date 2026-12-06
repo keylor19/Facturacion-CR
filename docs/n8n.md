@@ -1,6 +1,6 @@
-# Conexión con n8n
+# Conexión con n8n — Conta Abi
 
-Guía para quien arma la automatización. El servicio es un **API de facturación
+Guía para quien arma la automatización. El servicio, **Conta Abi**, es un **API de facturación
 electrónica** (Hacienda v4.4): su sistema, un chatbot, una tienda en línea o un
 ERP emiten por medio de n8n sin tocar XML, firmas ni Hacienda.
 
@@ -40,8 +40,8 @@ La API key es como una contraseña: guárdela solo en las credenciales de n8n.
 
    | Nombre de la credencial | Name | Value |
    |---|---|---|
-   | `Facturación CR (API key)` | `X-API-Key` | la API key de la empresa |
-   | `Facturación CR (clave de mis webhooks)` | `X-Clave` | una clave larga inventada por usted |
+   | `Conta Abi (API key)` | `X-API-Key` | la API key de la empresa |
+   | `Conta Abi (clave de mis webhooks)` | `X-Clave` | una clave larga inventada por usted |
 
    La segunda protege las URLs del flujo: su sistema debe enviar el header
    `X-Clave` en cada llamada; sin él n8n responde 403.

@@ -77,11 +77,11 @@ def crear_cuenta(db: Session, *, nombre: str, email: str, password: str, tipo: s
 def mensaje_confirmacion(destino: str, token: str):
     enlace = f"{enlaces.url_base()}/panel/#/confirmar/{token}"
     cuerpo = (
-        "¡Hola!\n\nRecibimos su inscripción en el sistema de facturación electrónica.\n\n"
+        "¡Hola!\n\nRecibimos su inscripción en Conta Abi, el sistema de facturación electrónica.\n\n"
         f"Para activar su cuenta abra este enlace (vence en {HORAS_ENLACE} horas):\n{enlace}\n\n"
         "Si usted no hizo esta inscripción, ignore este correo y no se activará nada.\n"
     )
-    return correo.mensaje_simple(destino, "Active su cuenta de facturación electrónica", cuerpo)
+    return correo.mensaje_simple(destino, "Active su cuenta de Conta Abi", cuerpo)
 
 
 def confirmar(db: Session, token: str) -> Usuario:

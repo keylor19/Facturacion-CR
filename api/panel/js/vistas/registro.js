@@ -20,7 +20,7 @@ const ERRORES_OAUTH = {
 
 const pantalla = (titulo, lema, ...contenido) => h('div', { class: 'login' }, h('div', { class: 'login-panel registro' },
   h('section', { class: 'login-presentacion' },
-    h('div', { class: 'login-marca' }, h('img', { src: 'img/icono.svg', alt: '' }), h('span', {}, 'Facturación Electrónica CR')),
+    h('div', { class: 'login-marca' }, h('img', { src: 'img/icono.svg', alt: '' }), h('span', {}, 'Conta Abi')),
     h('h2', {}, titulo), h('p', { class: 'login-lema' }, lema)),
   h('div', { class: 'registro-formulario' }, ...contenido)));
 

@@ -15,7 +15,7 @@ from reportlab.graphics import renderSVG
 from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.graphics.shapes import Drawing
 
-EMISOR_TOTP = "Facturacion CR"
+EMISOR_TOTP = "Conta Abi"
 PASO_SEGUNDOS = 30
 DIGITOS = 6
 

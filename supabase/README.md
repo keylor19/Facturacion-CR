@@ -1,4 +1,4 @@
-# Migración de la base de datos a Supabase
+# Migración de la base de datos a Supabase — Conta Abi
 
 Scripts para crear en Supabase la misma base que hoy crean las migraciones de Alembic (0001 a 0023).
 

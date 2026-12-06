@@ -28,7 +28,7 @@ ocultar_docs = es_prod and not settings.DOCS_PUBLICAS
 PANEL_DIR = Path(__file__).parent / "panel"
 
 app = FastAPI(
-    title="API de Facturación Electrónica CR",
+    title="Conta Abi — API de facturación electrónica",
     description="Emisión y recepción de comprobantes electrónicos v4.4 ante el Ministerio de "
                 "Hacienda de Costa Rica, para varios emisores. Panel web en /panel/.",
     version="3.0.0",

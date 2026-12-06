@@ -1,4 +1,4 @@
-# Manual de conexión por API
+# Manual de conexión por API — Conta Abi
 
 Guía para las empresas que facturan desde **su propio sistema** (punto de
 venta, ERP, tienda en línea, aplicación o automatización como n8n) y para el
@@ -379,7 +379,7 @@ mismos datos: URL, método, encabezado `X-API-Key` y el JSON.
 ### Tienda WooCommerce
 
 Si su tienda en línea es WordPress con WooCommerce, pida a su proveedor el
-complemento **Facturación Electrónica CR**: se instala como cualquier plugin,
+complemento **Conta Abi**: se instala como cualquier plugin,
 se le pone la dirección del servicio y la API key, y factura solo cada pedido
 (factura si el cliente escribe su cédula al pagar, tiquete si no).
 

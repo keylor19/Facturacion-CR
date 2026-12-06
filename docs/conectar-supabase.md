@@ -1,4 +1,4 @@
-# Conectar el servidor con la base de datos en Supabase
+# Conectar el servidor con la base de datos en Supabase — Conta Abi
 
 Guía paso a paso para poner el sistema en línea en un servidor (VPS) usando la base de datos
 que ya está cargada en Supabase. Al terminar quedan funcionando el panel, la API, el envío a

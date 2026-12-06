@@ -22,7 +22,7 @@ URL="$(printf '%s' "$DATABASE_URL" | sed 's#^postgresql+psycopg2://#postgresql:/
 alertar() {
   echo "$(date) $1" >&2
   if [ -n "$ALERTA_URL" ]; then
-    wget -q -O /dev/null --header="Content-Type: text/plain" --post-data="Facturación CR: $1" "$ALERTA_URL" || true
+    wget -q -O /dev/null --header="Content-Type: text/plain" --post-data="Conta Abi: $1" "$ALERTA_URL" || true
   fi
 }
 

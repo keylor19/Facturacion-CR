@@ -74,7 +74,7 @@ export function vistaLogin() {
     .catch(() => {});
   const ventaja = (titulo, texto) => h('li', {}, h('strong', {}, titulo), h('span', {}, texto));
   const presentacion = h('section', { class: 'login-presentacion' },
-    h('div', { class: 'login-marca' }, h('img', { src: 'img/icono.svg', alt: '' }), h('span', {}, 'Facturación Electrónica CR')),
+    h('div', { class: 'login-marca' }, h('img', { src: 'img/icono.svg', alt: '' }), h('span', {}, 'Conta Abi')),
     h('h2', {}, 'Facture ante Hacienda en segundos'),
     h('p', { class: 'login-lema' }, 'Comprobantes electrónicos v4.4 para su empresa: desde su propio sistema o desde el navegador.'),
     h('ul', { class: 'login-ventajas' },

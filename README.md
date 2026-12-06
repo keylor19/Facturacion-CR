@@ -1,4 +1,4 @@
-# API de Facturación Electrónica — Costa Rica (Hacienda v4.4)
+# Conta Abi — Facturación electrónica para Costa Rica (Hacienda v4.4)
 
 Plataforma para **contadores y sistemas de facturación**: emite y recibe
 comprobantes electrónicos v4.4 ante el Ministerio de Hacienda para **varias

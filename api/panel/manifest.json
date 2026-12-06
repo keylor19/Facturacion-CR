@@ -1,6 +1,6 @@
 {
-  "name": "Facturación Electrónica CR",
-  "short_name": "Facturación",
+  "name": "Conta Abi",
+  "short_name": "Conta Abi",
   "description": "Facturas, tiquetes, punto de venta y reportes de IVA para Costa Rica",
   "lang": "es-CR",
   "start_url": "/panel/#/tablero",

@@ -163,7 +163,7 @@ function dialogoVender(e, planes, ajustes, alTerminar) {
 function datosConexion(e, llave) {
   const base = `${window.location.origin}/api/v1`;
   const texto = [
-    `Conexión a la API de facturación electrónica — ${e.nombre} (${e.numero_identificacion})`,
+    `Conexión a la API de Conta Abi — ${e.nombre} (${e.numero_identificacion})`,
     '',
     `URL base:  ${base}`,
     `API key:   ${llave}`,

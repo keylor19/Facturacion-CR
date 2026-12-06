@@ -1,4 +1,4 @@
-# Manual del administrador
+# Manual del administrador — Conta Abi
 
 Guía paso a paso para administrar la plataforma: cómo dar de alta una
 empresa, qué pedirle, cómo venderle documentos y servicios, cómo activar o

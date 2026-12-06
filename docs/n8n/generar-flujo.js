@@ -3,8 +3,8 @@
 const fs = require('fs');
 
 const BASE = 'https://SU-DOMINIO/api/v1';
-const CRED_API = { httpHeaderAuth: { id: 'facturacion-cr-api', name: 'Facturación CR (API key)' } };
-const CRED_WEBHOOK = { httpHeaderAuth: { id: 'facturacion-cr-webhooks', name: 'Facturación CR (clave de mis webhooks)' } };
+const CRED_API = { httpHeaderAuth: { id: 'facturacion-cr-api', name: 'Conta Abi (API key)' } };
+const CRED_WEBHOOK = { httpHeaderAuth: { id: 'facturacion-cr-webhooks', name: 'Conta Abi (clave de mis webhooks)' } };
 
 let contador = 0;
 const uid = () => `f4c7a000-0000-4000-8000-${String(++contador).padStart(12, '0')}`;
@@ -59,14 +59,14 @@ const seccion = (alto) => { const actual = y; y += alto; return actual; };
 
 // --- 0. Instrucciones ------------------------------------------------------------------
 nota('Léame', [
-  '# Facturación CR — conexión con n8n',
-  'Flujo listo para automatizar la facturación electrónica de Costa Rica con este API.',
+  '# Conta Abi — conexión con n8n',
+  'Flujo listo para automatizar la facturación electrónica de Costa Rica con el API de Conta Abi.',
   '',
   '**Antes de importar:** abra este archivo .json con un editor de texto y reemplace `SU-DOMINIO` por el dominio del servicio (ej. `facturas.miempresa.com`). Es un solo reemplazo para todo el flujo.',
   '',
   '**Después de importar:**',
-  '1. Credencial *Header Auth* **Facturación CR (API key)** → Name `X-API-Key`, Value = la API key de la empresa.',
-  '2. Credencial *Header Auth* **Facturación CR (clave de mis webhooks)** → Name `X-Clave`, Value = una clave larga que solo conozca su sistema. Protege las URLs de este flujo.',
+  '1. Credencial *Header Auth* **Conta Abi (API key)** → Name `X-API-Key`, Value = la API key de la empresa.',
+  '2. Credencial *Header Auth* **Conta Abi (clave de mis webhooks)** → Name `X-Clave`, Value = una clave larga que solo conozca su sistema. Protege las URLs de este flujo.',
   '3. Nodo *Verificar firma*: pegue el secreto del webhook del servicio y active `NODE_FUNCTION_ALLOW_BUILTIN=crypto` en n8n.',
   '4. Active el flujo. Guía completa: docs/n8n.md',
 ].join('\n'), -300, seccion(420), 400, 700);
@@ -352,7 +352,7 @@ for (const [desde, { main }] of Object.entries(connections)) {
   for (const salida of main) for (const c of salida) if (!nombres.has(c.node)) throw new Error(`Conexión a nodo inexistente: ${c.node}`);
 }
 const flujo = {
-  name: 'Facturación CR — conexión completa con el API',
+  name: 'Conta Abi — conexión completa con el API',
   nodes, connections, active: false, settings: { executionOrder: 'v1' }, pinData: {},
   meta: { templateCredsSetupCompleted: false },
 };

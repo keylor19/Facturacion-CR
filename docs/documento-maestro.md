@@ -1,6 +1,6 @@
-# Documento maestro del proyecto
+# Documento maestro del proyecto — Conta Abi
 
-Sistema de facturación electrónica para Costa Rica (Hacienda, comprobantes v4.4) con
+**Conta Abi**: sistema de facturación electrónica para Costa Rica (Hacienda, comprobantes v4.4) con
 contabilidad, vendido por autoservicio y cobrado por servicio.
 
 Este documento reúne en un solo lugar qué es el sistema, cómo se cobra, quién lo usa, qué

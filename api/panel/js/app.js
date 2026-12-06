@@ -408,7 +408,7 @@ function diseno(ruta) {
     h('header', { class: 'cabecera' },
       h('div', { class: 'barra' },
         alternar,
-        h('a', { href: inicio(), class: 'marca' }, h('img', { src: 'img/icono.svg', alt: '' }), h('span', {}, 'Facturación CR')),
+        h('a', { href: inicio(), class: 'marca' }, h('img', { src: 'img/icono.svg', alt: '' }), h('span', {}, 'Conta Abi')),
         admin ? h('span', { class: 'badge prod' }, 'Administración') : selectorEmpresa(),
         h('span', { class: 'espacio' }),
         usuario ? grupoMenu(usuario.nombre, 'usuario', [['#/cuenta', 'Mi usuario', 'Contraseña y verificación en dos pasos']], ruta, 'menu-usuario') : null,
@@ -421,7 +421,7 @@ function diseno(ruta) {
 function pantallaSinPanel(emp) {
   return h('div', { class: 'layout' },
     h('header', { class: 'cabecera' }, h('div', { class: 'barra' },
-      h('span', { class: 'marca' }, h('img', { src: 'img/icono.svg', alt: '' }), h('span', {}, 'Facturación CR')),
+      h('span', { class: 'marca' }, h('img', { src: 'img/icono.svg', alt: '' }), h('span', {}, 'Conta Abi')),
       h('span', { class: 'espacio' }),
       h('a', { href: '#/cuenta', class: 'boton' }, 'Mi usuario'),
       h('button', { type: 'button', class: 'salir', onclick: salir }, 'Salir'))),

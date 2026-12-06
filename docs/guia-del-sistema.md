@@ -1,4 +1,4 @@
-# Guía completa del sistema — Facturación Electrónica CR (v4.4)
+# Guía completa del sistema — Conta Abi (v4.4)
 
 Documento para presentar el sistema al equipo: qué es, cómo está construido,
 cómo se entra, cómo fluye una factura de punta a punta y cómo se opera.

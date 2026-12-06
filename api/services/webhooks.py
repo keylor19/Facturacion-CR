@@ -86,7 +86,7 @@ def enviar(url: str, secreto: str, payload: dict) -> None:
         "Content-Type": "application/json",
         "X-Facturacion-Evento": payload["evento"],
         "X-Facturacion-Firma": firmar(cuerpo, secreto),
-        "User-Agent": "facturacion-cr-webhook/1.0",
+        "User-Agent": "conta-abi-webhook/1.0",
     }
     try:
         resp = requests.post(url, data=cuerpo, headers=headers, timeout=10, allow_redirects=False)

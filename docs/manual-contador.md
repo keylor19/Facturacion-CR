@@ -1,6 +1,6 @@
-# Manual del contador
+# Manual del contador — Conta Abi
 
-Módulo de contabilidad del sistema de facturación electrónica. Lo usan el **contador** (para
+Módulo de contabilidad de Conta Abi, el sistema de facturación electrónica. Lo usan el **contador** (para
 todas las empresas que lleva) y el **dueño de cada empresa** (solo para la suya). Ni los demás
 usuarios de la empresa ni el administrador del servicio lo ven. El contador no puede facturar ni
 cambiar nada de las empresas.

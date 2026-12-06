@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Facturación Electrónica CR
- * Description: Emite la factura o el tiquete electrónico de Hacienda (v4.4) de cada pedido de WooCommerce por medio del API de Facturación CR.
+ * Plugin Name: Conta Abi
+ * Description: Emite la factura o el tiquete electrónico de Hacienda (v4.4) de cada pedido de WooCommerce por medio del API de Conta Abi.
  * Version: 1.0.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@
  * - En el pago se pide la cédula (opcional). Con cédula se emite factura electrónica (01); sin cédula, tiquete (04).
  * - Al pasar el pedido a «Completado» (o «Procesando», según el ajuste) se envía a POST /facturas con
  *   referencia_externa = WC-<número de pedido>: si se reintenta, el API no duplica el comprobante.
- * - Cada producto puede tener su código CABYS y tarifa de IVA (pestaña «Facturación CR» del producto);
+ * - Cada producto puede tener su código CABYS y tarifa de IVA (pestaña «Conta Abi» del producto);
  *   si no, se usan los de los ajustes.
  */
 
@@ -57,10 +57,10 @@ final class Facturacion_CR {
         ));
     }
 
-    /* ---------- Ajustes (WooCommerce → Facturación CR) ---------- */
+    /* ---------- Ajustes (WooCommerce → Conta Abi) ---------- */
 
     public function menu() {
-        add_submenu_page('woocommerce', 'Facturación CR', 'Facturación CR', 'manage_woocommerce', 'facturacion-cr', array($this, 'pagina_ajustes'));
+        add_submenu_page('woocommerce', 'Conta Abi', 'Conta Abi', 'manage_woocommerce', 'facturacion-cr', array($this, 'pagina_ajustes'));
     }
 
     public function registrar_ajustes() {
@@ -85,7 +85,7 @@ final class Facturacion_CR {
             printf('<tr><th><label for="fcr_%1$s">%2$s</label></th><td><input type="%5$s" class="regular-text" id="fcr_%1$s" name="%3$s[%1$s]" value="%4$s"><p class="description">%6$s</p></td></tr>',
                 esc_attr($nombre), esc_html($etiqueta), esc_attr(self::OPCION), esc_attr($valor), esc_attr($tipo), esc_html($ayuda));
         };
-        echo '<div class="wrap"><h1>Facturación Electrónica CR</h1><form method="post" action="options.php">';
+        echo '<div class="wrap"><h1>Conta Abi</h1><form method="post" action="options.php">';
         settings_fields('facturacion_cr');
         echo '<table class="form-table">';
         $campo('url', 'Dirección del servicio', $a['url'], 'Ej.: https://facturas.suproveedor.com/api/v1');
@@ -135,7 +135,7 @@ final class Facturacion_CR {
     /* ---------- CABYS e IVA por producto ---------- */
 
     public function pestana_producto($tabs) {
-        $tabs['facturacion_cr'] = array('label' => 'Facturación CR', 'target' => 'fcr_datos_producto', 'priority' => 80);
+        $tabs['facturacion_cr'] = array('label' => 'Conta Abi', 'target' => 'fcr_datos_producto', 'priority' => 80);
         return $tabs;
     }
 
@@ -231,7 +231,7 @@ final class Facturacion_CR {
         }
         $a = $this->ajustes();
         if (!$a['url'] || !$a['api_key']) {
-            $order->add_order_note('Facturación CR: falta configurar la dirección del servicio y la API key.');
+            $order->add_order_note('Conta Abi: falta configurar la dirección del servicio y la API key.');
             return;
         }
         $respuesta = wp_remote_post($a['url'] . '/facturas', array(
@@ -240,7 +240,7 @@ final class Facturacion_CR {
             'body' => wp_json_encode($this->armar($order)),
         ));
         if (is_wp_error($respuesta)) {
-            $order->add_order_note('Facturación CR: no hubo conexión con el servicio (' . $respuesta->get_error_message() . '). Use «Reintentar» en el pedido.');
+            $order->add_order_note('Conta Abi: no hubo conexión con el servicio (' . $respuesta->get_error_message() . '). Use «Reintentar» en el pedido.');
             return;
         }
         $codigo = wp_remote_retrieve_response_code($respuesta);
@@ -249,19 +249,19 @@ final class Facturacion_CR {
             $order->update_meta_data(self::META_FACTURA, sanitize_text_field($cuerpo['factura_id']));
             $order->update_meta_data(self::META_CLAVE, sanitize_text_field($cuerpo['clave'] ?? ''));
             $order->save();
-            $order->add_order_note(sprintf('Facturación CR: comprobante emitido. Clave %s (%s). Al aceptarlo Hacienda, el cliente lo recibe por correo.',
+            $order->add_order_note(sprintf('Conta Abi: comprobante emitido. Clave %s (%s). Al aceptarlo Hacienda, el cliente lo recibe por correo.',
                 $cuerpo['clave'] ?? '', $cuerpo['estado'] ?? ''));
             return;
         }
         $detalle = is_array($cuerpo) && isset($cuerpo['detail']) ? (is_string($cuerpo['detail']) ? $cuerpo['detail'] : wp_json_encode($cuerpo['detail'])) : 'HTTP ' . $codigo;
-        $order->add_order_note('Facturación CR: no se pudo emitir: ' . mb_substr($detalle, 0, 500));
+        $order->add_order_note('Conta Abi: no se pudo emitir: ' . mb_substr($detalle, 0, 500));
     }
 
     /* ---------- Caja en el pedido ---------- */
 
     public function caja_pedido() {
         $pantalla = function_exists('wc_get_page_screen_id') ? wc_get_page_screen_id('shop-order') : 'shop_order';
-        add_meta_box('fcr_pedido', 'Facturación CR', array($this, 'contenido_caja'), $pantalla, 'side');
+        add_meta_box('fcr_pedido', 'Conta Abi', array($this, 'contenido_caja'), $pantalla, 'side');
     }
 
     public function contenido_caja($objeto) {
