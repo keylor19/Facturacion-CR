@@ -40,6 +40,21 @@ GOOGLE_CLIENT_ID= GOOGLE_CLIENT_SECRET=          # opcional: botón «Continuar 
 MICROSOFT_CLIENT_ID= MICROSOFT_CLIENT_SECRET=    # opcional: botón «Continuar con Microsoft»
 ```
 
+**Si la base de datos va en Supabase** (en vez del contenedor `db` del servidor):
+
+1. Cree el proyecto en Supabase y cargue `supabase/supabase_completo.sql` en el *SQL Editor*
+   (pasos en `supabase/README.md`).
+2. En `.env`, quite `POSTGRES_PASSWORD` y use la cadena **Session pooler** de Supabase
+   (botón *Connect*), con el usuario `postgres`:
+
+   ```ini
+   DATABASE_URL=postgresql://postgres.<ref>:<contraseña>@<host-pooler>:5432/postgres?sslmode=require
+   ```
+
+3. En todos los comandos `docker compose` de esta guía agregue `-f docker-compose.supabase.yml`
+   después de `-f docker-compose.prod.yml`. Así no se levanta la base local y el respaldo diario
+   copia la de Supabase.
+
 Genere los secretos:
 
 ```bash
@@ -73,8 +88,8 @@ Con `AMBIENTE=prod` la aplicación **no arranca** si falta algo crítico
 | `api` | API y panel web (no se expone directamente a internet) |
 | `worker` | Envía a Hacienda, consulta estados, correos, webhooks |
 | `beat` | Reintentos, consultas pendientes, avisos de certificados y paquetes por vencer, facturas recurrentes (7:00) y recordatorios de cobro (8:00) |
-| `db` / `redis` | Base de datos y cola de trabajos |
-| `respaldo` | Respaldo diario y verificado de la base en `respaldos/` (se conservan `DIAS_RETENCION_RESPALDO` días; si falla avisa a `ALERTA_URL`) |
+| `db` / `redis` | Base de datos (no se levanta si usa Supabase) y cola de trabajos |
+| `respaldo` | Respaldo diario y verificado de la base de `DATABASE_URL` (local o Supabase) en `respaldos/`. Se conservan `DIAS_RETENCION_RESPALDO` días; si falla, avisa a `ALERTA_URL`. |
 
 ## 5. Operación
 
@@ -83,8 +98,12 @@ Con `AMBIENTE=prod` la aplicación **no arranca** si falta algo crítico
 | Ver estado | `docker compose -f docker-compose.yml -f docker-compose.prod.yml ps` |
 | Ver errores | `docker compose logs -f --tail=100 api worker` |
 | Actualizar a una versión nueva | `git pull && docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build` (las migraciones se aplican solas) |
-| Restaurar un respaldo | `docker compose exec -T db pg_restore -U facturacion -d facturacion --clean < respaldos/<archivo>.dump` |
+| Restaurar un respaldo | Detenga `api`, `worker` y `beat`, y ejecute `docker compose -f docker-compose.yml -f docker-compose.prod.yml run --rm --entrypoint sh respaldo -c 'pg_restore --clean --if-exists --no-owner --no-privileges -d "$(echo $DATABASE_URL \| sed s/+psycopg2//)" /respaldos/<archivo>.dump'` (sirve para la base local y para Supabase) |
 | Salud del servicio | `https://api.sufacturacion.cr/api/v1/health` (para un monitor externo como UptimeRobot) |
+
+Si la base es PostgreSQL 15 o 16, al restaurar aparece el aviso
+`unrecognized configuration parameter "transaction_timeout"`: es inofensivo (lo agrega
+`pg_restore` 17 y esas versiones no lo conocen) y los datos se restauran completos.
 
 **Copie los respaldos fuera del servidor** (otro proveedor o almacenamiento
 en la nube) al menos una vez al día: si el servidor se pierde, se pierden
@@ -140,3 +159,5 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 - [ ] Firewall, SSH solo con llave y actualizaciones automáticas (sección 6).
 - [ ] Verificación en dos pasos activada en todos los administradores del panel.
 - [ ] Las API keys de administrador de `API_KEYS` (`.env`) solo las conoce usted; los sistemas de los clientes usan llaves **de su empresa**, nunca de administrador.
+- [ ] Si usa Supabase: `02_seguridad.sql` aplicado (la consulta final no devuelve tablas sin RLS), 2FA en la cuenta de Supabase y la contraseña de la base guardada en el gestor de contraseñas.
+- [ ] Una nota de crédito con código de referencia 13 o 14 y un recibo electrónico de pago (código 17) aceptados en el ambiente de pruebas de Hacienda.

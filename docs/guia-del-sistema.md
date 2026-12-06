@@ -64,13 +64,14 @@ Reglas del cobro:
 | **api** | Recibe las solicitudes, valida, arma el XML, lo **firma**, lo guarda y encola el envío. Al arrancar aplica las migraciones de la base (`alembic upgrade head`). También sirve el panel web. |
 | **worker** | Envía los documentos a Hacienda, consulta su estado, manda correos y webhooks. Trabaja en segundo plano para que el usuario no espere. |
 | **beat** | Reloj de tareas programadas (ver sección 8). |
-| **db** | PostgreSQL 16: empresas, comprobantes, usuarios, saldo, bitácora, etc. |
+| **db** | PostgreSQL 16: empresas, comprobantes, usuarios, saldo, bitácora, etc. Si la base está en **Supabase**, este contenedor no se levanta. |
 | **redis** | Cola de mensajes entre la API y el worker; también límites de uso y caché. |
 | **caddy** *(solo prod)* | Servidor web público con HTTPS automático (Let's Encrypt). |
-| **respaldo** *(solo prod)* | Copia diaria de la base de datos en la carpeta `respaldos/` (se guardan 14 días). |
+| **respaldo** *(solo prod)* | Copia diaria y verificada de la base (local o Supabase) en la carpeta `respaldos/` (se guardan 14 días). |
 
-Todo corre con **Docker Compose**: `docker-compose.yml` (base) y
-`docker-compose.prod.yml` (agrega Caddy y respaldos para producción).
+Todo corre con **Docker Compose**: `docker-compose.yml` (base),
+`docker-compose.prod.yml` (agrega Caddy y respaldos para producción) y, si la base está en
+Supabase, `docker-compose.supabase.yml` (ver `supabase/README.md`).
 
 ### Organización del código
 
@@ -84,9 +85,10 @@ Todo corre con **Docker Compose**: `docker-compose.yml` (base) y
 | `api/cli.py` | Comandos de consola (crear usuarios, llaves, etc.). |
 | `workers/` | Tareas en segundo plano (`tasks.py`) y su calendario (`celery_app.py`). |
 | `config/settings.py` | Toda la configuración; se lee del archivo `.env`. |
-| `migrations/` | Cambios de estructura de la base (9 versiones). |
+| `migrations/` | Cambios de estructura de la base (23 versiones). |
+| `supabase/` | Scripts para crear la base en Supabase y pasos para migrar los datos. |
 | `xsd/` | Esquemas oficiales de Hacienda para validar cada XML antes de enviarlo. |
-| `tests/` | ~195 pruebas automáticas. |
+| `tests/` | 348 pruebas automáticas. |
 | `deploy/` | Configuración de Caddy y script de respaldo. |
 | `docs/` | Manuales (administrador, integración, despliegue, n8n, entrega al cliente). |
 
@@ -318,8 +320,8 @@ El selector de empresa (arriba) define sobre cuál empresa se trabaja.
 | `SMTP_*` | `.env` | Cuenta de correo para enviar facturas. | Cambiar la contraseña en el proveedor de correo. |
 | Usuarios del panel | Base de datos (hash) | Acceso de personas. | Se reasigna la contraseña; no se puede recuperar. |
 | API keys de empresas | Base de datos (hash) | Acceso de los sistemas de cada cliente. | Revocar y crear otra. |
-| Certificado `.p12` + PIN de cada empresa | Base de datos (cifrado) | Firmar los comprobantes. | Lo genera el cliente en ATV. |
-| Usuario/contraseña del API de Hacienda de cada empresa | Base de datos (cifrado) | Enviar a Hacienda. Hay uno para **pruebas** y otro para **producción**. | Lo regenera el cliente en ATV. |
+| Certificado `.p12` + PIN de cada empresa | Base de datos (cifrado) | Firmar los comprobantes. | Lo genera el cliente en TRIBU-CR. |
+| Usuario/contraseña del API de Hacienda de cada empresa | Base de datos (cifrado) | Enviar a Hacienda. Hay uno para **pruebas** y otro para **producción**. | Lo regenera el cliente en TRIBU-CR. |
 
 El archivo `.env` está en `.gitignore`: **nunca** se sube al repositorio.
 Los valores actuales se entregan aparte, por un canal seguro.
@@ -334,7 +336,7 @@ Hay **dos niveles** de ambiente, y conviene explicarlo bien porque confunde:
 2. **Ambiente de Hacienda por empresa** (en la ficha de cada empresa): `Pruebas (stag)` envía al **sandbox** de Hacienda (sin validez fiscal); `Producción` envía a Hacienda real. Una empresa puede estar en pruebas mientras otra ya factura en serio.
 
 Para pasar una empresa a producción: cargar el certificado y las credenciales
-**de producción** que el cliente genera en ATV, cambiar el ambiente a
+**de producción** que el cliente genera en TRIBU-CR, cambiar el ambiente a
 *Producción*, **Probar conexión** y emitir la primera factura real.
 
 ### Lo que ya se verificó

@@ -1,0 +1,27 @@
+# Desarrollo local con la base de datos en Supabase (en vez del contenedor "db").
+#
+#   docker compose -f docker-compose.yml -f docker-compose.supabase-local.yml up -d --build
+#
+# O, para no escribir -f cada vez, en .env:
+#   COMPOSE_FILE=docker-compose.yml;docker-compose.supabase-local.yml      (Windows: separador ;)
+#
+# DATABASE_URL en .env debe ser la cadena "Session pooler" de Supabase (ver docs/conectar-supabase.md).
+# Para producción use docker-compose.supabase.yml junto con docker-compose.prod.yml.
+services:
+  api:
+    depends_on: !override
+      redis:
+        condition: service_healthy
+  worker:
+    # Procesos fijos: cada uno abre sus propias conexiones y el pooler de Supabase tiene límite
+    command: celery -A workers.celery_app worker --loglevel=info --concurrency=${WORKER_CONCURRENCIA:-2}
+    depends_on: !override
+      redis:
+        condition: service_healthy
+  beat:
+    depends_on: !override
+      redis:
+        condition: service_healthy
+  db:
+    # Solo arranca si se pide con --profile base-local
+    profiles: ["base-local"]

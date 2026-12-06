@@ -99,6 +99,14 @@ Reinicie el API. Sin estas credenciales los clientes igual se inscriben con su c
 necesita el correo de salida, SMTP). Los administradores del servicio no entran con Google ni
 Microsoft: usan contraseña y verificación en dos pasos.
 
+**Cómo se reconoce a cada persona.** Con Google, el sistema acepta el correo solo si Google lo
+verificó; así, quien creó su cuenta con contraseña puede entrar después con Google usando el
+mismo correo. Con Microsoft no se acepta así: Microsoft no garantiza que el correo sea de quien
+entra, y cualquiera puede poner el correo de otra persona en su propio directorio de Microsoft.
+Por eso una cuenta de Microsoft solo entra a la cuenta que creó ella misma. Si alguien ya tiene
+cuenta con contraseña o con Google y prueba con Microsoft usando el mismo correo, verá *«Ya hay
+una cuenta con ese correo»*: debe seguir entrando como lo hizo la primera vez.
+
 La inscripción en línea se puede cerrar en *Ventas → Facturación y avisos* (casilla
 *Permitir que nuevas empresas se inscriban solas*).
 
@@ -265,15 +273,15 @@ sistema se guardan **cifrados** y nadie puede volver a verlos.
 | Cédula (física o jurídica) | — | Identifica la empresa ante Hacienda |
 | Nombre o razón social | Se llena solo al buscar la cédula | Aparece en las facturas |
 | Correo para facturas | — | Copia de lo que emite y avisos de saldo |
-| Provincia, cantón, distrito y dirección **tal como están en Hacienda** | ATV → Registro Único Tributario | Si no coinciden, Hacienda acepta pero advierte |
+| Provincia, cantón, distrito y dirección **tal como están en Hacienda** | TRIBU-CR → Registro Único Tributario | Si no coinciden, Hacienda acepta pero advierte |
 | Actividad económica | Se llena sola al buscar la cédula | Va en cada factura |
-| **Certificado digital** (`.p12`) y su **PIN** de 4 dígitos | ATV → Comprobantes electrónicos → *Generar llave criptográfica* | Firmar cada comprobante |
-| **Usuario y contraseña del API** de Hacienda | ATV → Comprobantes electrónicos → *Generar contraseña* | Enviar a Hacienda |
+| **Certificado digital** (`.p12`) y su **PIN** de 4 dígitos | TRIBU-CR → Comprobantes electrónicos → *Generar llave criptográfica* | Firmar cada comprobante |
+| **Usuario y contraseña del API** de Hacienda | TRIBU-CR → Comprobantes electrónicos → *Generar contraseña* | Enviar a Hacienda |
 | Qué va a comprar | — | Cantidad de documentos y servicios |
 | Comprobante del pago | SINPE o transferencia | Registrar la venta |
 
 Hay **un juego para pruebas** y **otro para producción** (certificado y
-credenciales). Se generan por separado en ATV. Pida primero el de **pruebas**.
+credenciales). Se generan por separado en TRIBU-CR. Pida primero el de **pruebas**.
 
 - Usuario de pruebas: `cpj-3-101-123456@stag.comprobanteselectronicos.go.cr` (o `cpf-…` si es persona física)
 - Usuario de producción: `cpj-3-101-123456@prod.comprobanteselectronicos.go.cr`
@@ -362,7 +370,7 @@ Cada empresa tiene una ficha con estas pestañas:
 | Resultado de la prueba | Causa | Qué hacer |
 |---|---|---|
 | Credenciales inválidas (`invalid_grant`) | Usuario o contraseña mal escritos, o son del otro ambiente (pruebas vs. producción) | Pedir de nuevo los datos; revisar el ambiente en **Datos** |
-| Certificado vencido | Se venció en ATV | El cliente genera uno nuevo y usted lo carga |
+| Certificado vencido | Se venció en TRIBU-CR | El cliente genera uno nuevo y usted lo carga |
 | El certificado no corresponde a la cédula | Le enviaron el de otra empresa | Pedir el correcto |
 | Error de conexión | Hacienda caído temporalmente | Reintentar más tarde |
 
@@ -628,9 +636,9 @@ Cada alerta trae **Ver y resolver →**, que lleva a la pestaña donde se arregl
 | Alerta | Gravedad | Qué hacer |
 |---|---|---|
 | Sin certificado digital | Error | Cargar el `.p12` y su PIN |
-| Certificado vencido | Error | El cliente genera uno nuevo en ATV; cargarlo |
+| Certificado vencido | Error | El cliente genera uno nuevo en TRIBU-CR; cargarlo |
 | Certificado por vencer | Alerta (30 días antes) | Pedir la renovación con tiempo |
-| Sin credenciales del API de Hacienda | Error | Cargar usuario y contraseña de ATV |
+| Sin credenciales del API de Hacienda | Error | Cargar usuario y contraseña de TRIBU-CR |
 | Sin documentos | Error | Venderle un paquete |
 | Quedan N documentos | Alerta (20 o menos) | Ofrecerle otro paquete |
 | N documentos por vencer | Alerta | Avisarle que los use o renueve |
@@ -697,7 +705,7 @@ con su IP. Úsela si algo cambió y no sabe quién lo hizo.
 | El programador perdió la API key | **Integración:** **Revocar** la vieja y **Crear API key** nueva |
 | Se filtró una API key | Revóquela de inmediato y cree otra |
 | El cliente renovó su certificado | **Hacienda y certificado:** cargue el nuevo `.p12` con su PIN |
-| El cliente cambió la contraseña del API en ATV | Cárguela de nuevo en **Credenciales del API** y pruebe la conexión |
+| El cliente cambió la contraseña del API en TRIBU-CR | Cárguela de nuevo en **Credenciales del API** y pruebe la conexión |
 | Hacienda rechazó un comprobante | **Documentos:** lea el motivo (anexo 14.3), corrija y emita de nuevo |
 | Comprobantes atascados "sin confirmar" | Normalmente Hacienda caído; se reintentan solos cada 5 minutos |
 | Un usuario del panel olvidó su contraseña | **Empresas → Usuarios → Cambiar contraseña** |
@@ -745,7 +753,7 @@ y lo indica: *"Hacienda no responde: se muestran los datos guardados el …"*.
 |---|---|
 | Código CABYS no existe | Corregir el código (el sistema lo valida antes de enviar) |
 | Provincia/cantón/distrito no concuerdan (`-37`) | Actualizar la ubicación en **Datos** con la registrada en Hacienda |
-| Emisor no inscrito | La empresa no está inscrita en Hacienda; debe inscribirse en ATV |
+| Emisor no inscrito | La empresa no está inscrita en Hacienda; debe inscribirse en TRIBU-CR |
 | Envío extemporáneo (`-16`) | Comprobante en contingencia enviado tarde; se acepta, solo informa |
 | Código de referencia inválido | Revisar el motivo de la nota (códigos vigentes desde noviembre 2026 en el **Manual de conexión por API**) |
 | La nota de crédito supera el comprobante | La suma de notas de crédito no puede pasar el total de la factura más sus notas de débito |

@@ -1,0 +1,27 @@
+# Producción con la base de datos en Supabase (en vez del contenedor "db" local).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.supabase.yml up -d --build
+#
+# DATABASE_URL en .env debe ser la cadena "Session pooler" de Supabase (ver supabase/README.md).
+# El contenedor "db" no se levanta y nada espera por él.
+services:
+  api:
+    depends_on: !override
+      redis:
+        condition: service_healthy
+  worker:
+    # Procesos fijos (por defecto Celery abre uno por CPU): cada uno abre sus propias conexiones
+    # a la base y el pooler de Supabase tiene un límite de clientes
+    command: celery -A workers.celery_app worker --loglevel=info --concurrency=${WORKER_CONCURRENCIA:-2}
+    depends_on: !override
+      redis:
+        condition: service_healthy
+  beat:
+    depends_on: !override
+      redis:
+        condition: service_healthy
+  respaldo:
+    depends_on: !reset []
+  db:
+    # Solo arranca si se pide explícitamente con --profile base-local
+    profiles: ["base-local"]

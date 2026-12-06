@@ -76,7 +76,9 @@ let y1 = seccion(520);
 nota('1. Cliente por cédula', '## 1. Autollenar el cliente\nGET `/webhook/facturacion/cliente?cedula=3101005744`\n\nDatos de Hacienda (inscrito, actividades) + correo si ya es cliente de la empresa.', -300, y1, 160);
 webhook('Webhook cliente', 'GET', 'facturacion/cliente', [COL[0], y1 + 220]);
 nodo('Validar cédula', 'n8n-nodes-base.code', 2, [COL[1], y1 + 220], codigo(
-  "const cedula = String($json.query.cedula || '').replace(/\\D/g, '');",
+  // Desde 2026 la cédula jurídica puede traer letras (formato nuevo del Registro Nacional): se
+  // quitan guiones y espacios, pero se conservan letras y dígitos
+  "const cedula = String($json.query.cedula || '').toUpperCase().replace(/[^0-9A-Z]/g, '');",
   'return [{ json: { cedula, valida: cedula.length >= 9 && cedula.length <= 12 } }];'));
 siVerdadero('¿Cédula completa?', '={{ $json.valida }}', [COL[2], y1 + 220]);
 http('Hacienda: contribuyente', 'GET', `=${BASE}/hacienda/contribuyentes/{{ $json.cedula }}`, [COL[3], y1 + 120]);
@@ -108,7 +110,7 @@ nodo('Armar datos del cliente', 'n8n-nodes-base.code', 2, [COL[5], y1 + 120], co
   '} }];'));
 responder('Responder cliente', [COL[5] + 240, y1 + 120]);
 nodo('Cédula incompleta', 'n8n-nodes-base.code', 2, [COL[3], y1 + 340], codigo(
-  "return [{ json: { encontrado: false, mensaje: 'La cédula debe tener entre 9 y 12 dígitos', http_status: 422 } }];"));
+  "return [{ json: { encontrado: false, mensaje: 'La cédula debe tener entre 9 y 12 caracteres', http_status: 422 } }];"));
 responder('Responder cédula incompleta', [COL[4], y1 + 340]);
 cadena('Webhook cliente', 'Validar cédula', '¿Cédula completa?');
 unir('¿Cédula completa?', 'Hacienda: contribuyente', 0);

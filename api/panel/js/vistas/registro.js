@@ -14,6 +14,7 @@ const ERRORES_OAUTH = {
   administrador: 'Los administradores del servicio entran con su contraseña y la verificación en dos pasos.',
   inactivo: 'Este usuario está desactivado. Hable con el dueño de su empresa.',
   cerrado: 'La inscripción en línea está cerrada.',
+  cuenta_existente: 'Ya hay una cuenta con ese correo. Entre con su correo y contraseña (o con Google, si así la creó).',
   no_disponible: 'Esa forma de ingreso todavía no está activada. Ingrese o cree su cuenta con correo y contraseña.',
 };
 

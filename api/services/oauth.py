@@ -116,10 +116,18 @@ def _identidad(proveedor: str, codigo: str) -> dict:
         datos = info.json()
     except (requests.RequestException, KeyError, ValueError):
         raise OAuthError("proveedor")
-    email = (datos.get("email") or datos.get("preferred_username") or "").strip().lower()
-    if not email or "@" not in email or datos.get("email_verified") is False:
+    email = (datos.get("email") or "").strip().lower()
+    sub = str(datos.get("sub") or "")
+    if not email or "@" not in email or not sub:
         raise OAuthError("correo")
-    return {"sub": str(datos.get("sub") or ""), "email": email, "nombre": (datos.get("name") or email.split("@")[0])[:100]}
+    # Google marca si verificó el correo. Microsoft no lo garantiza: el dueño de un directorio
+    # de Microsoft puede poner a sus usuarios cualquier correo, incluso el de otra persona
+    # ("nOAuth"). Por eso el correo de Microsoft nunca identifica a una persona (ver completar()).
+    verificado = proveedor == "google" and datos.get("email_verified") is True
+    if proveedor == "google" and not verificado:
+        raise OAuthError("correo")
+    return {"sub": sub, "email": email, "verificado": verificado,
+            "nombre": (datos.get("name") or email.split("@")[0])[:100]}
 
 
 def completar(db: Session, proveedor: str, codigo: str, state: str, cookie: str | None) -> Usuario:
@@ -128,11 +136,14 @@ def completar(db: Session, proveedor: str, codigo: str, state: str, cookie: str 
     if datos.get("p") != proveedor or not cookie or not hmac.compare_digest(hashlib.sha256(cookie.encode()).hexdigest(), datos.get("n", "")):
         raise OAuthError("estado")
     persona = _identidad(proveedor, codigo)
-    u = None
-    if persona["sub"]:
-        u = db.scalar(select(Usuario).where(Usuario.oauth_proveedor == proveedor, Usuario.oauth_sub == persona["sub"]))
+    # 1) La cuenta ya vinculada a este proveedor: se reconoce por su identificador, no por el correo
+    u = db.scalar(select(Usuario).where(Usuario.oauth_proveedor == proveedor, Usuario.oauth_sub == persona["sub"]))
     if u is None:
-        u = db.scalar(select(Usuario).where(func.lower(Usuario.email) == persona["email"]))
+        con_ese_correo = db.scalar(select(Usuario).where(func.lower(Usuario.email) == persona["email"]))
+        if con_ese_correo is not None and not persona["verificado"]:
+            # Correo no verificado por el proveedor (Microsoft): no se entrega una cuenta existente
+            raise OAuthError("cuenta_existente")
+        u = con_ese_correo
     if u is not None:
         if u.es_admin:
             raise OAuthError("administrador")
@@ -144,7 +155,8 @@ def completar(db: Session, proveedor: str, codigo: str, state: str, cookie: str 
                 raise OAuthError("inactivo")
             pendiente.confirmado = utcnow()
             u.activo = True
-        u.oauth_proveedor, u.oauth_sub = proveedor, persona["sub"] or None
+        if u.oauth_proveedor in (None, proveedor):   # no se pisa el vínculo con el otro proveedor
+            u.oauth_proveedor, u.oauth_sub = proveedor, persona["sub"]
         db.commit()
         return u
     from api.services import registro   # evita importación circular
@@ -155,7 +167,7 @@ def completar(db: Session, proveedor: str, codigo: str, state: str, cookie: str 
                 # Sin contraseña utilizable: entra con su proveedor (puede crear una en Mi usuario)
                 password_hash=usuarios.hash_password(secrets.token_urlsafe(32)),
                 es_contador=contador, rol="contador_externo" if contador else "dueno", activo=True,
-                oauth_proveedor=proveedor, oauth_sub=persona["sub"] or None)
+                oauth_proveedor=proveedor, oauth_sub=persona["sub"])
     db.add(u)
     db.commit()
     return u

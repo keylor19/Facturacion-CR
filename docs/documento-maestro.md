@@ -176,14 +176,29 @@ El administrador puede cerrar la inscripción en línea y ayudar a dar de alta u
 
 ## 6. Cumplimiento con Hacienda
 
-- Comprobantes **versión 4.4** firmados (XAdES) con la llave criptográfica de cada empresa.
+- Comprobantes **versión 4.4** firmados (XAdES-EPES) con la llave criptográfica de cada empresa,
+  con el campo **Proveedor de Sistemas**. La versión 4.4 sigue vigente: no hay versión 4.5.
 - **Validación contra los XSD oficiales** antes de enviar (opcional, `XSD_DIR`).
-- Códigos de la actualización del 22-04-2026 (obligatorios desde el 01-11-2026): 13, 14, 15,
-  16 y 17 de referencia, y período fiscal de las notas por error material.
+- **Actualización de Anexos y Estructuras del 22-04-2026** (obligatoria desde el 01-11-2026):
+
+  | Catálogo | Códigos nuevos |
+  |---|---|
+  | Código de referencia | 13 anula por error material · 14 corrige monto por error material · 15 sustituye por error material · 16 sustituye comprobante rechazado · 17 pago a comprobante electrónico (solo en el recibo electrónico de pago) |
+  | Tipo de documento de referencia | 19 factura electrónica de exportación · 20 recibo electrónico de pago |
+
+  Las notas con 13 y 14 afectan el período del comprobante original (período fiscal). El
+  sistema valida en qué comprobante se puede usar cada código antes de firmar.
+- **Cédula jurídica con letras** (formato nuevo del Registro Nacional, 10 caracteres): se acepta
+  como receptor y como emisor.
+- **CABYS 2025** (vigente desde el 01-06-2025), con actualización automática del catálogo.
 - Consulta de contribuyentes, actividades, exoneraciones, CABYS y tipo de cambio, con caché
   local para cuando Hacienda no responde.
 - Callback de Hacienda y consultas periódicas del estado de lo enviado.
 - Ambientes de **pruebas (stag)** y **producción** por empresa.
+- **Verificado en el ambiente de pruebas de Hacienda** el 02-10-2026: 19 de 19 documentos aceptados.
+- Revisión del 21-11-2026: los requisitos del 01-11-2026 están implementados. Conviene repetir
+  una prueba en el ambiente de pruebas de Hacienda con los códigos 13 a 17 antes de salir a
+  producción, porque Hacienda republicó los XSD para aceptar los tipos 19 y 20.
 
 ---
 
@@ -229,10 +244,10 @@ Todo se lleva en colones: los comprobantes en otra moneda se convierten con su t
 | `api` | Python 3.12, FastAPI, SQLAlchemy, Alembic | API REST y panel web (archivos estáticos) |
 | `worker` | Celery | Envía a Hacienda, consulta estados, correos y webhooks |
 | `beat` | Celery beat | Tareas programadas (9.3) |
-| `db` | PostgreSQL 16 | Base de datos |
+| `db` | PostgreSQL 16 en el mismo servidor, **o Supabase** (PostgreSQL administrado) | Base de datos (9.4) |
 | `redis` | Redis | Cola de trabajos, caché y límites de uso |
 | `caddy` | Caddy 2 (producción) | HTTPS automático con Let's Encrypt |
-| `respaldo` | pg_dump (producción) | Respaldo diario verificado |
+| `respaldo` | pg_dump 17 (producción) | Respaldo diario verificado de la base, esté donde esté |
 
 El panel web es JavaScript sin frameworks ni librerías externas, con una política de
 seguridad de contenido (CSP) estricta. Firma XML con `signxml`/`cryptography`, PDF con
@@ -267,6 +282,22 @@ ReportLab y Excel con openpyxl.
 | 8:00 | Recordatorios de cobro a clientes de las empresas |
 | 9:00 | Recordatorios y suspensión de mensualidades |
 
+### 9.4 Base de datos
+
+- **39 tablas** en 7 módulos (empresas y usuarios, facturación, catálogo e inventario, punto de
+  venta, contabilidad, venta del servicio, catálogos de Hacienda), con 60 llaves foráneas. Casi
+  todas llevan `emisor_id`, que separa los datos de cada empresa.
+- Se maneja con SQLAlchemy 2.0 (ORM) y Alembic (23 migraciones). Diagramas y columnas de cada
+  tabla en `docs/esquema-base-de-datos.docx`.
+- **Dos formas de alojarla**, con el mismo código:
+  - **En el servidor** (contenedor `db`, PostgreSQL 16): `docker-compose.yml` +
+    `docker-compose.prod.yml`.
+  - **En Supabase**: se carga una vez `supabase/supabase_completo.sql` y se agrega
+    `docker-compose.supabase.yml`, que no levanta la base local. La aplicación se conecta con
+    la cadena *Session pooler* y el usuario `postgres`. Pasos en `supabase/README.md`.
+- En Supabase todas las tablas tienen RLS activo y sin permisos para `anon` y `authenticated`:
+  la API pública de Supabase no expone nada.
+
 ---
 
 ## 10. Seguridad
@@ -281,7 +312,13 @@ ReportLab y Excel con openpyxl.
 - **Permisos por rol** revisados en el servidor; bitácora de cada acción.
 - **Límites de uso** por IP, usuario y llave; campo trampa contra robots en la inscripción.
 - **Google/Microsoft:** `state` firmado y cookie del mismo navegador (evita entrar con la
-  cuenta de otro); los administradores no entran por ahí.
+  cuenta de otro); los administradores no entran por ahí. Una cuenta se reconoce por el
+  identificador del proveedor. Con Google también por el correo, solo si Google lo verificó.
+  Con Microsoft **nunca por el correo**: cualquiera puede poner el correo de otra persona en un
+  directorio de Microsoft (falla conocida como *nOAuth*), así que una cuenta de Microsoft no
+  entra a una cuenta existente con el mismo correo.
+- **Base en Supabase:** RLS en todas las tablas y sin permisos para la API pública (9.4).
+- **Librerías:** sin vulnerabilidades conocidas según `pip-audit` (revisión del 21-11-2026).
 - **Enlaces de WhatsApp** firmados (no se pueden adivinar ni cambiar).
 - **Webhooks** solo hacia direcciones públicas HTTPS (no a la red interna) y firmados.
 - **XML externos** leídos con un analizador seguro (sin entidades externas).
@@ -294,6 +331,7 @@ ReportLab y Excel con openpyxl.
 ### 11.1 Requisitos
 
 - Un servidor (VPS) con Docker y Docker Compose, y un **dominio con HTTPS**.
+- La base de datos en el mismo servidor o en un proyecto de **Supabase** (9.4).
 - Correo de salida (SMTP) para comprobantes, avisos y activación de cuentas.
 - Credenciales de Google y Microsoft (opcionales) para sus botones de ingreso.
 
@@ -302,7 +340,7 @@ ReportLab y Excel con openpyxl.
 | Variable | Para qué |
 |---|---|
 | `AMBIENTE` | `stag` (pruebas) o `prod` |
-| `DATABASE_URL`, `POSTGRES_PASSWORD`, `REDIS_URL` | Base de datos y cola |
+| `DATABASE_URL`, `POSTGRES_PASSWORD`, `REDIS_URL` | Base de datos y cola. Con Supabase, `DATABASE_URL` es la cadena *Session pooler* y `POSTGRES_PASSWORD` no se usa. |
 | `MASTER_KEY` | Cifra los datos sensibles. **Guardar copia fuera del servidor**: sin ella no se recuperan las llaves de los clientes. |
 | `JWT_SECRET`, `CALLBACK_TOKEN` | Sesiones y callback de Hacienda |
 | `CALLBACK_BASE_URL`, `URL_PUBLICA` | Dirección pública del servicio |
@@ -314,9 +352,10 @@ ReportLab y Excel con openpyxl.
 ### 11.3 Puesta en marcha
 
 Pasos detallados en `docs/despliegue.md`: copiar el proyecto, crear `.env`, generar secretos,
-descargar los XSD, `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`,
-crear el usuario administrador (`python -m api.cli crear-usuario … --admin`) y configurar la
-empresa que factura las ventas y los precios.
+descargar los XSD, `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`
+(con Supabase se agrega `-f docker-compose.supabase.yml`), crear el usuario administrador
+(`python -m api.cli crear-usuario … --admin`) y configurar la empresa que factura las ventas y
+los precios.
 
 ### 11.4 Operación diaria del administrador
 
@@ -326,17 +365,21 @@ empresa que factura las ventas y los precios.
 
 ### 11.5 Respaldos y monitoreo
 
-- Respaldo diario de la base, **verificado** al crearlo, con retención configurable; aviso a
-  `ALERTA_URL` si falla. Copiar los respaldos fuera del servidor.
+- Respaldo diario de la base de `DATABASE_URL` (local o Supabase), **verificado** al crearlo,
+  con retención configurable; aviso a `ALERTA_URL` si falla. Copiar los respaldos fuera del
+  servidor. Supabase hace además sus propios respaldos según el plan contratado.
 - Monitor externo (p. ej. UptimeRobot) sobre `/api/v1/health`.
 
 ---
 
 ## 12. Calidad y pruebas
 
-- **347 pruebas automáticas** (pytest) sobre PostgreSQL: emisión y XML (validado contra los XSD
+- **348 pruebas automáticas** (pytest) sobre PostgreSQL: emisión y XML (validado contra los XSD
   oficiales), firma, Hacienda, seguridad y permisos, cobros, recurrentes, contabilidad, cierre
-  anual, costo de ventas, inscripción (incluido Google simulado), mensualidades y más.
+  anual, costo de ventas, inscripción (incluidos Google y Microsoft simulados), mensualidades y
+  más. Última corrida completa: 21-11-2026, todas aprobadas (1 omitida: la que necesita un
+  certificado real).
+- Scripts de Supabase probados en PostgreSQL 15 y 17; respaldo y restauración probados.
 - **Demo** con datos inventados en `http://localhost:8001/panel/` (base separada).
 
 ---
@@ -349,7 +392,10 @@ empresa que factura las ventas y los precios.
 | `docs/manuales/Manual del cliente - Sistema en linea.docx` | Empresas que facturan desde el navegador |
 | `docs/manuales/Manual de conexion por API.docx` | Programadores de los sistemas de los clientes |
 | `docs/manuales/Manual del contador.docx` | Contadores y dueños que llevan su contabilidad |
+| `docs/esquema-base-de-datos.docx` | Diagramas y columnas de las 39 tablas |
 | `docs/despliegue.md` | Instalación en el servidor |
+| `supabase/README.md` y `supabase/*.sql` | Crear la base en Supabase y pasar los datos |
+| `docs/manuales/Manual de conexion con Supabase.docx` (`docs/conectar-supabase.md`) | Usted: instalar el servidor y conectarlo a la base en Supabase, paso a paso |
 | `docs/n8n.md` y `docs/n8n/` | Flujo de n8n |
 | `integraciones/woocommerce/LEEME.md` | Complemento de WooCommerce |
 | `api/panel/legal/` | Plantillas de términos del servicio y política de privacidad |
@@ -368,6 +414,8 @@ Todo lo descrito en las secciones 2 a 12 está construido, probado y funcionando
 | Pendiente | Responsable |
 |---|---|
 | Contratar el servidor (VPS) y el dominio; apuntar el DNS | Usted |
+| Si la base va en Supabase: crear el proyecto, cargar `supabase_completo.sql` y poner la cadena *Session pooler* en `DATABASE_URL` | Usted (scripts listos y probados) |
+| Repetir una prueba en el ambiente de pruebas de Hacienda con los códigos de referencia 13 a 17 | Usted (datos) → pruebas |
 | Correo de salida (SMTP) | Usted (datos) → configuración |
 | Pruebas en el ambiente de pruebas de Hacienda con una empresa real (contraseña y PIN de stag) | Usted (datos) → pruebas |
 | Credenciales de Google y Microsoft con la dirección del dominio | Usted |

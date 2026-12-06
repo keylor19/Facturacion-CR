@@ -1,0 +1,4 @@
+# Los scripts que corren dentro de los contenedores (Linux) deben quedar con saltos de línea LF,
+# aunque el proyecto se trabaje o se copie desde Windows: con CRLF, "sh" falla.
+*.sh text eol=lf
+*.sql text eol=lf

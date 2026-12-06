@@ -166,6 +166,39 @@ def test_entrar_con_google(db, app_client, monkeypatch):
     persona.update(sub="g-999", email="jefe@gmail.com")
     assert volver(iniciar()) == "/panel/#/oauth-error/administrador"
 
+    # Google con el correo sin verificar: no entra
+    persona.update(sub="g-555", email="otro@gmail.com", email_verified=False)
+    assert volver(iniciar()) == "/panel/#/oauth-error/correo"
+
+
+def test_microsoft_no_entrega_cuentas_por_correo(db, app_client, monkeypatch):
+    """nOAuth: en un directorio de Microsoft se le puede poner a un usuario el correo de otra persona."""
+    from config.settings import get_settings
+    _abrir_inscripcion(db)
+    monkeypatch.setattr(get_settings(), "MICROSOFT_CLIENT_ID", "cliente")
+    monkeypatch.setattr(get_settings(), "MICROSOFT_CLIENT_SECRET", "secreto")
+    victima = usuarios.crear_usuario(db, "ana@empresa.cr", "Ana", PASSWORD, False, None)
+    persona = {"sub": "ms-atacante", "email": "ana@empresa.cr", "name": "Ana falsa"}
+    monkeypatch.setattr(oauth.requests, "post", lambda *a, **k: _Respuesta({"access_token": "acceso"}))
+    monkeypatch.setattr(oauth.requests, "get", lambda *a, **k: _Respuesta(persona))
+
+    def entrar():
+        r = app_client.get("/api/v1/auth/oauth/microsoft/inicio", follow_redirects=False)
+        state = parse_qs(urlparse(r.headers["location"]).query)["state"][0]
+        return app_client.get("/api/v1/auth/oauth/microsoft/callback", params={"code": "c", "state": state},
+                              follow_redirects=False).headers["location"]
+
+    # El correo coincide con una cuenta existente, pero Microsoft no lo garantiza: no se entrega
+    assert entrar() == "/panel/#/oauth-error/cuenta_existente"
+    db.refresh(victima)
+    assert victima.oauth_sub is None
+
+    # Una cuenta de Microsoft con un correo nuevo sí crea su usuario y luego vuelve a entrar por su identificador
+    persona.update(sub="ms-luis", email="luis@outlook.com")
+    assert entrar().startswith("/panel/#/oauth/ses_")
+    assert entrar().startswith("/panel/#/oauth/ses_")
+    assert db.query(Usuario).filter_by(email="luis@outlook.com").one().oauth_sub == "ms-luis"
+
 
 # --- Compras reportadas por el cliente ----------------------------------------------------
 

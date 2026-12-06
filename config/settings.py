@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     # --- Base de datos / Redis ---
     DATABASE_URL: str = "postgresql+psycopg2://facturacion:facturacion@db:5432/facturacion"
     REDIS_URL: str = "redis://redis:6379/0"
+    # Conexiones a la base por proceso (API, cada proceso del worker y beat). Con Supabase el
+    # pooler en modo sesión tiene un límite de clientes: bájelas (p. ej. 3 y 2) para no pasarlo.
+    DB_POOL_SIZE: int = 5
+    DB_MAX_OVERFLOW: int = 10
 
     # --- Cifrado de secretos de los emisores (certificados, contraseñas) ---
     # Clave Fernet. Generar con: python -m api.cli generar-master-key

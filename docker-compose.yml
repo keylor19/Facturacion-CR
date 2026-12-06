@@ -33,7 +33,8 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: facturacion
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env}
+      # Sin POSTGRES_PASSWORD el contenedor se niega a crear la base (con Supabase no se usa)
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
       POSTGRES_DB: facturacion
     volumes:
       - pgdata:/var/lib/postgresql/data

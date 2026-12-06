@@ -57,7 +57,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const cedula = String($json.query.cedula || '').replace(/\\D/g, '');\nreturn [{ json: { cedula, valida: cedula.length >= 9 && cedula.length <= 12 } }];"
+        "jsCode": "const cedula = String($json.query.cedula || '').toUpperCase().replace(/[^0-9A-Z]/g, '');\nreturn [{ json: { cedula, valida: cedula.length >= 9 && cedula.length <= 12 } }];"
       },
       "id": "f4c7a000-0000-4000-8000-000000000005",
       "name": "Validar cédula",
@@ -202,7 +202,7 @@
     },
     {
       "parameters": {
-        "jsCode": "return [{ json: { encontrado: false, mensaje: 'La cédula debe tener entre 9 y 12 dígitos', http_status: 422 } }];"
+        "jsCode": "return [{ json: { encontrado: false, mensaje: 'La cédula debe tener entre 9 y 12 caracteres', http_status: 422 } }];"
       },
       "id": "f4c7a000-0000-4000-8000-000000000012",
       "name": "Cédula incompleta",

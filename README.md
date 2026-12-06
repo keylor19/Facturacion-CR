@@ -27,8 +27,13 @@ al estado y notifica.
 ## Stack
 FastAPI + PostgreSQL + Redis + Celery (worker + beat) + Alembic, con Docker Compose.
 
+La base de datos puede ir en el mismo servidor (contenedor `db`, PostgreSQL 16) o en
+**Supabase**: los scripts para crearla y los pasos están en [supabase/README.md](supabase/README.md),
+y `docker-compose.supabase.yml` arranca el sistema sin la base local. Diagramas y columnas de
+las 39 tablas en [docs/esquema-base-de-datos.docx](docs/esquema-base-de-datos.docx).
+
 ## 1. Requisitos (por cada empresa)
-1. Inscripción en ATV con Comprobantes Electrónicos activo.
+1. Inscripción en TRIBU-CR (antes ATV) con Comprobantes Electrónicos activo.
 2. **Certificado digital** (.p12) y su PIN.
 3. **Usuario y contraseña del API** de comprobantes (distintos en pruebas y producción).
 4. Código de actividad económica y códigos **CABYS** de sus productos.
@@ -44,7 +49,7 @@ docker compose up -d --build                                      # aplica migra
 - `.env`, certificados y XSD están en `.gitignore`: **nunca** los suba a git.
 - **Respalde `MASTER_KEY`**: sin ella no se pueden leer los certificados guardados.
 - Con `AMBIENTE=prod` la aplicación no arranca si la configuración es insegura.
-- En producción exponga la API con NGINX/Caddy + HTTPS (`client_max_body_size 5m`).
+- En producción la API se publica con Caddy y HTTPS (`docker-compose.prod.yml`, límite de 6 MB por solicitud). Ver [docs/despliegue.md](docs/despliegue.md).
 
 Documentación interactiva (solo en stag): `http://localhost:8000/docs`
 

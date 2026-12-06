@@ -21,10 +21,11 @@ services:
       - api
 
   respaldo:
-    image: postgres:16-alpine
+    # pg_dump 17 respalda bases 15, 16 y 17 (Supabase usa 15 o 17); uno más viejo no puede
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      PGPASSWORD: ${POSTGRES_PASSWORD}
+      DATABASE_URL: ${DATABASE_URL:?Defina DATABASE_URL en .env}
       DIAS_RETENCION: ${DIAS_RETENCION_RESPALDO:-14}
       ALERTA_URL: ${ALERTA_URL:-}
     volumes:

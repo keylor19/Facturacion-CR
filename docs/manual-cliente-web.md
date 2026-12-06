@@ -57,6 +57,9 @@ sí se firmó y se envió. Revise bien los datos antes de enviar.
 
 1. Abra la dirección del servicio.
 2. Toque **Continuar con Google / Microsoft**, o escriba su **correo** y su **contraseña** y presione **Ingresar**.
+   Entre siempre de la misma forma con que creó la cuenta. Si la creó con correo y contraseña
+   (o con Google) y toca **Continuar con Microsoft**, verá *«Ya hay una cuenta con ese correo»*:
+   es una protección para que nadie entre a su cuenta usando su correo desde Microsoft.
 3. Si activó la verificación en dos pasos, escriba el código de 6 dígitos
    que muestra la aplicación de su teléfono.
 

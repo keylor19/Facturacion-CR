@@ -72,8 +72,12 @@ y el código HTTP del servicio:
 
 ## 4. Autollenado mientras se escribe
 
-No consulte en cada tecla: la cédula cuando tenga entre 9 y 12 dígitos; el
+No consulte en cada tecla: la cédula cuando tenga entre 9 y 12 caracteres; el
 producto después de 3 letras y medio segundo sin escribir.
+
+La cédula puede venir con guiones o espacios (se quitan solos). Desde 2026 la cédula jurídica
+de las sociedades nuevas puede traer letras (p. ej. `3-101-A00001`): el flujo las conserva, así
+que no limite el campo a números.
 
 **Cliente** — `GET /webhook/facturacion/cliente?cedula=3101005744`
 
@@ -139,7 +143,10 @@ Respuesta:
 - **`referencia_externa` única por venta** (ID del pedido o de la conversación).
   Si n8n reintenta, el servicio devuelve **la misma factura** y no cobra otro documento.
 - `tipo_documento`: `01` factura (cliente con cédula), `04` tiquete (sin receptor),
-  `03` nota de crédito, `02` nota de débito, `09` exportación.
+  `03` nota de crédito, `02` nota de débito, `09` exportación. Las notas llevan
+  `referencia` con su `codigo`, incluidos los de error material vigentes desde el
+  01-11-2026 (13, 14, 15 y 16; tabla en la [guía de integración](integracion.md)). Para anular
+  una factura completa es más simple la acción `anular` (sección 7).
 - `medios_pago.tipo`: `01` efectivo, `02` tarjeta, `04` transferencia, `06` SINPE Móvil.
   Con varios medios, cada uno lleva su `monto`.
 - Montos y cantidades como texto (`"50000"`). El precio es **sin IVA**.
@@ -213,7 +220,8 @@ Hacienda y no tienen validez fiscal).
 | Prueba | Resultado esperado |
 |---|---|
 | `cliente?cedula=3101005744` | Inscrito, varias actividades |
-| `cliente?cedula=3101` | 422 "La cédula debe tener entre 9 y 12 dígitos" |
+| `cliente?cedula=3101` | 422 "La cédula debe tener entre 9 y 12 caracteres" |
+| `cliente?cedula=3-101-005744` | Igual que sin guiones |
 | `producto?q=contabilidad` | CABYS `8222100000000` |
 | Emitir dos veces con la misma `referencia_externa` | La misma `factura_id` (no duplica) |
 | `factura` sin `id` ni `referencia` | 422 "Indique ?id= o ?referencia=" |

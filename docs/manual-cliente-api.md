@@ -43,9 +43,9 @@ plataforma guarda el certificado y las contraseñas **cifrados**.
 |---|---|---|
 | **Cédula** física o jurídica de la empresa | — | Identifica la empresa ante Hacienda |
 | **Correo** para facturas | — | Copia de lo que emite y avisos de saldo |
-| **Provincia, cantón, distrito y dirección**, tal como están en Hacienda | ATV → Registro Único Tributario | Van en cada comprobante |
-| **Certificado digital** (archivo `.p12`) y su **PIN** de 4 dígitos | ATV → Comprobantes electrónicos → *Generar llave criptográfica* | Firmar cada comprobante |
-| **Usuario y contraseña del API de Hacienda** | ATV → Comprobantes electrónicos → *Generar contraseña* | Enviar los comprobantes a Hacienda |
+| **Provincia, cantón, distrito y dirección**, tal como están en Hacienda | TRIBU-CR → Registro Único Tributario | Van en cada comprobante |
+| **Certificado digital** (archivo `.p12`) y su **PIN** de 4 dígitos | TRIBU-CR → Comprobantes electrónicos → *Generar llave criptográfica* | Firmar cada comprobante |
+| **Usuario y contraseña del API de Hacienda** | TRIBU-CR → Comprobantes electrónicos → *Generar contraseña* | Enviar los comprobantes a Hacienda |
 | **Nombre de cada sistema o sucursal** que se va a conectar (p. ej. "POS central", "Tienda en línea") | — | Se crea una API key para cada uno |
 | **Contacto de su programador** | — | Para enviarle los datos de conexión |
 | **URL de su webhook** (opcional) | La define su programador | Para que su sistema reciba los avisos de aceptado o rechazado (sección 9) |
@@ -439,7 +439,7 @@ envíe los comprobantes en secuencia y respete `Retry-After`.
    conexión y emite comprobantes de prueba hasta que todos queden **ACEPTADOS**.
    En pruebas los comprobantes van al ambiente de pruebas de Hacienda y **no
    tienen validez fiscal**.
-2. Usted genera en ATV el **certificado y el usuario de producción** y se los
+2. Usted genera en TRIBU-CR el **certificado y el usuario de producción** y se los
    entrega a su proveedor.
 3. Su proveedor cambia la empresa a **Producción**.
 4. **Su sistema no cambia nada:** la misma URL, la misma API key y el mismo webhook.
