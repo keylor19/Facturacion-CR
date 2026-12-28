@@ -35,7 +35,8 @@ PREFIJO_LLAVE = "fcr_"
 # Rutas permitidas a un administrador sin 2FA (para que pueda activarla)
 RUTAS_SIN_2FA = "/api/v1/auth/"
 # Lo único que puede usar un contador externo
-RUTAS_CONTADOR = ("/api/v1/auth/", "/api/v1/contabilidad", "/api/v1/hacienda/", "/api/v1/reportes/", "/api/v1/servicios")
+RUTAS_CONTADOR = ("/api/v1/auth/", "/api/v1/contabilidad", "/api/v1/hacienda/", "/api/v1/reportes/", "/api/v1/servicios",
+                  "/api/v1/sitio/comentario")
 
 
 @dataclass(frozen=True)

@@ -610,6 +610,29 @@ demás usuarios de las empresas.
 Las empresas que un contador inscribe él mismo no aparecen en su lista de Empresas ni
 consumen documentos.
 
+## 10.3 La página de promoción (menú *Sitio web*)
+
+La página principal (la que ve el público antes de crear su cuenta) se cambia desde el panel,
+sin tocar el código. Lo que guarde se ve en el sitio en menos de un minuto.
+
+| Pestaña | Qué hace |
+|---|---|
+| **Comentarios** | Las opiniones que dejan los usuarios en *Mi opinión*. Ninguna sale en el sitio hasta que usted pulsa **Aprobar y publicar**. Puede **Rechazar** (con un motivo que el usuario ve), **Quitar del sitio** una ya publicada, o **Borrar**. |
+| **Promociones** | Ofertas y avisos. Cada una tiene título, texto, etiqueta (*Oferta*, *Nuevo*…), un botón opcional, fechas *desde* y *hasta*, y un orden. Las marcadas **Destacada** salen también en la franja de arriba. Se muestran hasta 6 vigentes. |
+| **Precios y prueba gratis** | Muestra lo que ve el público. Los precios no se escriben aquí: salen de *Planes y ventas* (paquetes activos) y de *Facturación y avisos* (mensualidades, días y documentos de prueba, contacto de ventas). |
+
+Reglas que conviene saber:
+
+- **Cada usuario deja una sola opinión.** Si la cambia, sale del sitio y vuelve a *Por revisar*.
+- El sitio publica el nombre, la empresa o profesión, las estrellas y el texto. **Nunca el correo.**
+- El enlace del botón de una promoción solo puede ser una ruta del sitio que empiece con `/`
+  (por ejemplo `/panel/#/registro`) o una dirección `https://`.
+- Un plan inactivo o un precio de mensualidad vacío no se muestra. Sin ningún precio, la sección
+  dice "vea los precios vigentes al crear su cuenta".
+- El *contacto de ventas* de *Facturación y avisos* aparece en el sitio, al final de la página.
+- Si el servidor del API se cae, la página sigue en línea: solo se ocultan las promociones y
+  las opiniones.
+
 ## 11. Revisión diaria: que todo vaya bien
 
 ### 11.1 Inicio (tablero del administrador)

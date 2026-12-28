@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from api.routes import (
     administracion, auth, borradores, buzon, cajas, callback, catalogo, cobros, compras, contabilidad, emisores,
     empresa, facturas, hacienda, health, publico, recepcion, recurrentes, registro, reportes, saldo, servicios,
+    sitio,
 )
 from api.services import enlaces
 from config.settings import get_settings
@@ -98,6 +99,9 @@ app.include_router(servicios.admin)
 app.include_router(hacienda.router)
 app.include_router(emisores.router)
 app.include_router(administracion.router)
+app.include_router(sitio.publico)
+app.include_router(sitio.router)
+app.include_router(sitio.admin)
 app.include_router(callback.router)
 app.include_router(health.router)
 

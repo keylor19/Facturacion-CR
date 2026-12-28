@@ -18,6 +18,7 @@ import { vistaUsuarios } from './vistas/usuarios.js';
 import { vistaCuenta } from './vistas/cuenta.js';
 import { vistaSaldo } from './vistas/saldo.js';
 import { vistaPlanes } from './vistas/planes.js';
+import { vistaSitioAdmin, vistaMiOpinion } from './vistas/sitio.js';
 import { vistaAuditoria } from './vistas/auditoria.js';
 import { vistaClientes, vistaCargarClientes, vistaReporteClientes } from './vistas/clientes.js';
 import { vistaProductos, vistaCargarProductos, vistaReporteProductos, vistaCombos } from './vistas/productos.js';
@@ -62,7 +63,7 @@ const PERMISO_RUTA = [
 export const puede = (permiso) => (contexto.esAdmin && permiso !== 'contabilidad') || contexto.permisos.includes(permiso);
 
 // Pantallas que puede abrir el contador (todo lo demás lo devuelve a su inicio)
-const RUTAS_CONTADOR = /^#\/(contabilidad|conta\/|reportes$|d104$|consultas$|cuenta$|servicios$)/;
+const RUTAS_CONTADOR = /^#\/(contabilidad|conta\/|reportes$|d104$|consultas$|cuenta$|servicios$|opinion$)/;
 
 function rutaPermitida(ruta) {
   const regla = PERMISO_RUTA.find(([re]) => re.test(ruta));
@@ -118,6 +119,9 @@ const RUTAS = [
   [/^#\/configuracion\/actividad$/, vistaActividadEconomica, true],
   [/^#\/saldo$/, vistaSaldo, true],
   [/^#\/planes$/, vistaPlanes, false],
+  [/^#\/admin\/sitio$/, vistaSitioAdmin, false],
+  [/^#\/admin\/sitio\/(\w+)$/, vistaSitioAdmin, false],
+  [/^#\/opinion$/, vistaMiOpinion, false],
   [/^#\/auditoria$/, vistaAuditoria, false],
   [/^#\/clientes$/, vistaClientes, true],
   [/^#\/clientes\/cargar$/, vistaCargarClientes, true],
@@ -212,6 +216,7 @@ const MENU = [
     ['#/servicios', 'Mis servicios y facturas', 'Precio de cada mensualidad, activar y pagar'],
     { seccion: 'Usuarios' },
     ['#/cuenta', 'Mi usuario', 'Contraseña y verificación en dos pasos'],
+    ['#/opinion', 'Mi opinión', 'Cuéntenos cómo le va; puede salir en la página principal'],
     ['#/usuarios', 'Usuarios', 'Quién entra al sistema y qué puede hacer (dueño, contador, cajero)'],
   ] },
 ];
@@ -228,6 +233,7 @@ const MENU_CONTADOR = [
     { seccion: 'Configuración' },
     ['#/conta/cuentas', 'Catálogo de cuentas', 'Cuentas de la empresa (base NIIF para PYMES)'],
     ['#/servicios', 'Mi mensualidad', 'Precio de su cuenta de contador y sus facturas'],
+    ['#/opinion', 'Mi opinión', 'Cuéntenos cómo le va; puede salir en la página principal'],
   ] },
   { titulo: 'Estados financieros', icono: 'grafico', items: [
     ['#/conta/balance', 'Balance general', 'Activo, pasivo y patrimonio a una fecha'],
@@ -254,6 +260,11 @@ const MENU_ADMIN = [
     ['#/admin/mensualidades', 'Mensualidades', 'Facturas mensuales de los servicios y sus pagos'],
     ['#/admin/contabilidad', 'Contabilidad', 'Ventas del mes con su comprobante, IVA y libros para el contador'],
     ['#/admin/ajustes', 'Facturación y avisos', 'Quién factura las ventas y qué dice el correo de pocos documentos'],
+  ] },
+  { titulo: 'Sitio web', icono: 'inicio', items: [
+    ['#/admin/sitio/comentarios', 'Comentarios', 'Aprobar o rechazar las opiniones de los usuarios'],
+    ['#/admin/sitio/promociones', 'Promociones', 'Ofertas y avisos de la página principal'],
+    ['#/admin/sitio/precios', 'Precios en el sitio', 'Planes, mensualidades y prueba gratis que se muestran'],
   ] },
   { titulo: 'Sistema', icono: 'engranaje', items: [
     ['#/auditoria', 'Bitácora', 'Quién hizo qué y cuándo'],

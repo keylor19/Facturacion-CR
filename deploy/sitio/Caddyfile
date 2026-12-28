@@ -25,10 +25,11 @@
 	}
 	redir /panel /panel/ 308
 
-	# Sitio de promoción: no usa JavaScript
+	# Sitio de promoción: un solo script propio (js/sitio.js) que lee de la API las promociones,
+	# los precios y las opiniones aprobadas. Sin scripts en línea; la página funciona sin él.
 	@sitio not path /panel /panel/*
 	header @sitio {
-		Content-Security-Policy "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' {$API_URL}; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 		Cache-Control "public, max-age=300"
 	}
 

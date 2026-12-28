@@ -1005,6 +1005,45 @@ class CobroMensual(Base):
     __table_args__ = (UniqueConstraint("cliente", "periodo", name="uq_cobro_cliente_periodo"),)
 
 
+class PromocionSitio(Base):
+    """Promoción o aviso que el administrador publica en la página de promoción (sin tocar el código)."""
+    __tablename__ = "promociones_sitio"
+
+    id = Column(UUID(as_uuid=False), primary_key=True, default=gen_uuid)
+    titulo = Column(String(80), nullable=False)
+    texto = Column(String(400), nullable=False)
+    etiqueta = Column(String(30), nullable=True)            # "Oferta", "Nuevo", "Por tiempo limitado"
+    boton_texto = Column(String(40), nullable=True)
+    boton_enlace = Column(String(300), nullable=True)       # ruta del sitio (/panel/#/registro) o https://
+    destacada = Column(Boolean, nullable=False, default=False)   # también sale en la franja de arriba
+    desde = Column(Date, nullable=True)                     # vacía = desde ya
+    hasta = Column(Date, nullable=True)                     # vacía = sin fin
+    activo = Column(Boolean, nullable=False, default=True)
+    orden = Column(Integer, nullable=False, default=0)
+    creado_por = Column(String(200), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class ComentarioSitio(Base):
+    """Opinión de un usuario sobre el sistema. Solo sale en el sitio cuando el administrador la aprueba."""
+    __tablename__ = "comentarios_sitio"
+
+    id = Column(UUID(as_uuid=False), primary_key=True, default=gen_uuid)
+    # Uno por usuario: si lo cambia vuelve a quedar pendiente de aprobación
+    usuario_id = Column(UUID(as_uuid=False), ForeignKey("usuarios.id", ondelete="CASCADE"), nullable=False, unique=True)
+    nombre = Column(String(80), nullable=False)             # como quiere aparecer
+    empresa = Column(String(120), nullable=True)            # empresa o profesión (opcional)
+    texto = Column(String(600), nullable=False)
+    calificacion = Column(Integer, nullable=False)          # 1 a 5 estrellas
+    estado = Column(String(10), nullable=False, default="PENDIENTE", index=True)   # PENDIENTE | APROBADO | RECHAZADO
+    motivo_rechazo = Column(String(300), nullable=True)
+    revisado_por = Column(String(200), nullable=True)
+    revisado_en = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
 def get_db():
     db = SessionLocal()
     try:

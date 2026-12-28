@@ -3,186 +3,407 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conta Abi — Facturación electrónica y contabilidad para Costa Rica</title>
-  <meta name="description" content="Emita y reciba comprobantes electrónicos 4.4 ante Hacienda, lleve la contabilidad de sus empresas y conecte cualquier sistema por API.">
+  <title>Conta Abi: facturación electrónica y contabilidad para Costa Rica</title>
+  <meta name="description" content="Emita y reciba comprobantes electrónicos 4.4 ante Hacienda, lleve la contabilidad de sus empresas y conecte su sistema por API. Para empresas y contadores en Costa Rica.">
+  <meta property="og:title" content="Conta Abi: facturación electrónica y contabilidad para Costa Rica">
+  <meta property="og:description" content="Facture ante Hacienda, reciba las facturas de sus proveedores y tenga la contabilidad al día, desde el navegador.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/panel/img/icono.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/sitio.css">
-  <meta name="theme-color" content="#0f2f5c">
+  <script type="module" src="/js/sitio.js"></script>
 </head>
 <body>
 
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Promoción destacada: la llena sitio.js con lo que publica el administrador -->
+<div class="franja-promo" id="franja-promo" hidden>
+  <div class="contenedor franja-promo-in">
+    <span class="chip-promo" data-etiqueta></span>
+    <p><strong data-titulo></strong> <span data-texto></span></p>
+    <a class="franja-promo-enlace" data-enlace hidden></a>
+  </div>
+</div>
+
 <header class="cabecera">
   <div class="contenedor barra">
-    <a class="marca" href="/">
-      <img src="/panel/img/icono.svg" alt="" width="30" height="30">
-      Conta Abi
+    <a class="marca" href="/" aria-label="Conta Abi, inicio">
+      <img src="/panel/img/icono.svg" alt="" width="32" height="32">
+      <span>Conta Abi</span>
     </a>
     <nav class="menu" aria-label="Secciones">
       <a href="#funciones">Funciones</a>
-      <a href="#contadores">Para contadores</a>
-      <a href="#api">Conexión por API</a>
+      <a href="#contadores">Contadores</a>
+      <a href="#api">API</a>
+      <a href="#precios">Precios</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="acciones">
-      <a class="boton fantasma" href="/panel/#/login">Ingresar</a>
-      <a class="boton primario" href="/panel/#/registro">Crear cuenta</a>
+      <a class="boton texto" href="/panel/#/login">Ingresar</a>
+      <a class="boton primario" href="/panel/#/registro">Probar gratis</a>
     </div>
+    <details class="menu-movil">
+      <summary aria-label="Abrir el menú">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </summary>
+      <nav aria-label="Secciones (menú del teléfono)">
+        <a href="#funciones">Funciones</a>
+        <a href="#contadores">Para contadores</a>
+        <a href="#api">Conexión por API</a>
+        <a href="#precios">Precios</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+        <a class="boton claro" href="/panel/#/login">Ingresar</a>
+        <a class="boton primario" href="/panel/#/registro">Probar gratis</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<main>
+<main id="contenido">
 
+  <!-- ============ Portada ============ -->
   <section class="portada">
     <div class="contenedor portada-grid">
-      <div>
-        <p class="etiqueta">Comprobantes electrónicos versión 4.4</p>
-        <h1>Facturación electrónica y contabilidad, en un solo lugar</h1>
-        <p class="entrada">Emita y reciba comprobantes ante el Ministerio de Hacienda, lleve la contabilidad de sus
-          empresas y conecte su punto de venta o su ERP. Para empresas y para contadores en Costa Rica.</p>
+      <div class="portada-texto">
+        <p class="sello"><span class="punto-vivo" aria-hidden="true"></span> Comprobantes electrónicos versión 4.4</p>
+        <h1>Facture ante Hacienda y tenga la <span class="resaltado">contabilidad al día</span>, sin complicarse</h1>
+        <p class="entrada">Emita y reciba comprobantes electrónicos, cobre en caja y deje que los asientos se hagan solos.
+          Para empresas, contadores y sistemas que se conectan por API, en Costa Rica.</p>
         <div class="botones">
-          <a class="boton primario grande" href="/panel/#/registro">Empezar la prueba gratis</a>
-          <a class="boton claro grande" href="/panel/#/login">Ya tengo cuenta</a>
+          <a class="boton primario grande" href="/panel/#/registro">Empezar la prueba gratis
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="boton claro grande" href="#funciones">Ver qué incluye</a>
         </div>
-        <p class="nota">Sin instalar nada: funciona en el navegador, en la computadora o en el celular.</p>
+        <ul class="garantias">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg> <span data-prueba-texto>Prueba gratis, sin tarjeta</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg> Sin instalar nada</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg> Computadora o celular</li>
+        </ul>
       </div>
 
-      <div class="muestra" aria-hidden="true">
-        <div class="tarjeta-factura">
-          <div class="tf-cabeza">
-            <span class="tf-tipo">Factura electrónica</span>
-            <span class="estado ok">Aceptada por Hacienda</span>
-          </div>
-          <p class="tf-clave">Clave 50601…0001</p>
-          <ul class="tf-lineas">
-            <li><span>Servicios contables</span><span>₡85 000,00</span></li>
-            <li><span>IVA 13 %</span><span>₡11 050,00</span></li>
-            <li class="total"><span>Total</span><span>₡96 050,00</span></li>
-          </ul>
-          <div class="tf-pie">
-            <span>PDF y XML enviados al cliente</span>
+      <!-- Ilustración del panel (datos de ejemplo) -->
+      <div class="escena" aria-hidden="true">
+        <div class="ventana">
+          <div class="ventana-barra"><i></i><i></i><i></i><span>Conta Abi · Tablero</span></div>
+          <div class="ventana-cuerpo">
+            <aside class="mini-menu">
+              <b></b><span class="activo"></span><span></span><span></span><span></span><span></span>
+            </aside>
+            <div class="mini-panel">
+              <div class="kpis">
+                <div><small>Ventas del mes</small><strong>₡4 820 500</strong><em class="sube">▲ 12 %</em></div>
+                <div><small>IVA por pagar</small><strong>₡412 300</strong><em>D-104 lista</em></div>
+                <div class="solo-ancho"><small>Documentos</small><strong>1 284</strong><em>disponibles</em></div>
+              </div>
+              <div class="grafico">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <ul class="lista-docs">
+                <li><span class="tipo">FE</span><span class="quien">Cliente de ejemplo S.A.</span><span class="monto">₡96 050</span><span class="estado ok">Aceptada</span></li>
+                <li><span class="tipo">TE</span><span class="quien">Venta de contado</span><span class="monto">₡12 430</span><span class="estado ok">Aceptada</span></li>
+                <li><span class="tipo">NC</span><span class="quien">Devolución parcial</span><span class="monto">₡8 500</span><span class="estado espera">Enviando</span></li>
+              </ul>
+            </div>
           </div>
         </div>
-        <div class="tarjeta-mini">
-          <span class="punto"></span> Factura de proveedor recibida por correo y aceptada
+        <div class="flotante flotante-1">
+          <span class="icono-ok"><svg viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg></span>
+          <div><strong>Aceptada por Hacienda</strong><small>PDF y XML enviados al cliente</small></div>
+        </div>
+        <div class="flotante flotante-2">
+          <span class="icono-correo"><svg viewBox="0 0 20 20"><path d="M3 6h14v9H3zM3 6l7 5 7-5"/></svg></span>
+          <div><strong>Factura de proveedor</strong><small>Recibida por correo · aceptada</small></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="franja" aria-label="Cumplimiento">
-    <div class="contenedor franja-items">
-      <span>Estructura 4.4 de Hacienda</span>
-      <span>Firma digital XAdES-EPES</span>
-      <span>Validación contra los XSD oficiales</span>
-      <span>Consulta de CABYS y contribuyentes</span>
+  <!-- ============ Cumplimiento ============ -->
+  <section class="confianza" aria-label="Cumplimiento con Hacienda">
+    <div class="contenedor confianza-items">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></svg>Estructura 4.4 de Hacienda</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Firma digital XAdES-EPES</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4 4 10-10"/></svg>Validación con los XSD oficiales</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>CABYS y contribuyentes en línea</span>
     </div>
   </section>
 
-  <section id="funciones" class="seccion">
+  <!-- ============ Promociones (del administrador) ============ -->
+  <section class="seccion promos" id="promociones" hidden aria-labelledby="titulo-promos">
     <div class="contenedor">
-      <h2>Todo lo que su empresa necesita para facturar</h2>
-      <p class="sub">Desde la primera factura hasta la declaración del IVA.</p>
-      <div class="rejilla">
-        <article class="funcion">
-          <h3>Todos los comprobantes</h3>
-          <p>Factura, tiquete, notas de crédito y débito, factura de compra, de exportación y recibo electrónico de pago.
-            Con exoneraciones, otros cargos y todas las tarifas de IVA.</p>
+      <div class="cabeza-seccion">
+        <p class="etiqueta">Promociones</p>
+        <h2 id="titulo-promos">Aproveche las ofertas vigentes</h2>
+      </div>
+      <div class="rejilla-promos" id="lista-promos"></div>
+    </div>
+  </section>
+
+  <!-- ============ Caminos ============ -->
+  <section class="seccion" aria-labelledby="titulo-caminos">
+    <div class="contenedor">
+      <div class="cabeza-seccion centrada">
+        <p class="etiqueta">Hecho para su forma de trabajar</p>
+        <h2 id="titulo-caminos">Una sola plataforma, tres maneras de usarla</h2>
+      </div>
+      <div class="caminos">
+        <article class="camino">
+          <span class="icono-camino azul"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span>
+          <h3>Mi empresa factura</h3>
+          <p>Facturas, tiquetes y notas desde el navegador o el punto de venta. Clientes, productos, inventario y
+            cuentas por cobrar en un mismo lugar.</p>
+          <a class="enlace-flecha" href="#funciones">Ver funciones</a>
         </article>
-        <article class="funcion">
-          <h3>Facturas de proveedores</h3>
-          <p>Las facturas que le llegan por correo se reciben solas. Usted las acepta o rechaza y el sistema le avisa a
-            Hacienda.</p>
+        <article class="camino">
+          <span class="icono-camino violeta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>Soy contador</h3>
+          <p>Lleve los libros de todos sus clientes desde una cuenta. Asientos automáticos, cierres de mes y el
+            borrador de la D-104.</p>
+          <a class="enlace-flecha" href="#contadores">Para contadores</a>
         </article>
-        <article class="funcion">
-          <h3>Punto de venta y proformas</h3>
-          <p>Cobre en caja, haga proformas y cotizaciones, y repita facturas cada mes de forma automática.</p>
-        </article>
-        <article class="funcion">
-          <h3>Contabilidad incluida</h3>
-          <p>Catálogo NIIF para PYMES, asientos automáticos desde los comprobantes, balance general, estado de
-            resultados y borrador de la D-104.</p>
-        </article>
-        <article class="funcion">
-          <h3>Inventario y clientes</h3>
-          <p>Productos con su código CABYS, combos, descuentos, cuentas por cobrar y estados de cuenta.</p>
-        </article>
-        <article class="funcion">
-          <h3>Seguridad</h3>
-          <p>Su llave criptográfica y sus contraseñas de Hacienda se guardan cifradas. Cada empresa ve solo lo suyo.</p>
+        <article class="camino">
+          <span class="icono-camino verde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+          <h3>Tengo un sistema propio</h3>
+          <p>Su punto de venta, ERP o tienda en línea nos manda los datos. Nosotros firmamos, enviamos a Hacienda
+            y le avisamos.</p>
+          <a class="enlace-flecha" href="#api">Conexión por API</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="contadores" class="seccion alterna">
+  <!-- ============ Funciones ============ -->
+  <section id="funciones" class="seccion alterna" aria-labelledby="titulo-funciones">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <p class="etiqueta">Funciones</p>
+        <h2 id="titulo-funciones">Todo lo que necesita, desde la primera factura hasta la declaración del IVA</h2>
+      </div>
+      <div class="mosaico">
+        <article class="pieza grande">
+          <h3>Todos los comprobantes electrónicos</h3>
+          <p>Factura, tiquete, notas de crédito y débito, factura de compra, de exportación y recibo electrónico de
+            pago. Con exoneraciones, otros cargos y todas las tarifas de IVA.</p>
+          <div class="chips" aria-label="Tipos de comprobante">
+            <span>Factura</span><span>Tiquete</span><span>Nota de crédito</span><span>Nota de débito</span>
+            <span>Factura de compra</span><span>Exportación</span><span>Recibo de pago</span>
+          </div>
+        </article>
+        <article class="pieza">
+          <span class="icono-pieza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg></span>
+          <h3>Facturas de proveedores</h3>
+          <p>Las que le llegan por correo se reciben solas. Usted las acepta o rechaza y el sistema le avisa a Hacienda.</p>
+        </article>
+        <article class="pieza">
+          <span class="icono-pieza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg></span>
+          <h3>Punto de venta</h3>
+          <p>Cobre en caja con apertura y cierre del día, haga proformas y repita facturas cada mes de forma automática.</p>
+        </article>
+        <article class="pieza">
+          <span class="icono-pieza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>Contabilidad incluida</h3>
+          <p>Catálogo NIIF para PYMES, asientos desde los comprobantes, balance general, estado de resultados y D-104.</p>
+        </article>
+        <article class="pieza">
+          <span class="icono-pieza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+          <h3>Inventario y clientes</h3>
+          <p>Productos con su CABYS, combos, descuentos automáticos, cuentas por cobrar y estados de cuenta.</p>
+        </article>
+        <article class="pieza oscura">
+          <span class="icono-pieza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
+          <h3>Seguridad de verdad</h3>
+          <p>Su llave criptográfica y sus contraseñas de Hacienda se guardan cifradas. Verificación en dos pasos y
+            cada empresa ve solo lo suyo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contadores ============ -->
+  <section id="contadores" class="seccion" aria-labelledby="titulo-contadores">
     <div class="contenedor dos-columnas">
       <div>
         <p class="etiqueta">Para contadores</p>
-        <h2>Atienda a todos sus clientes desde una sola cuenta</h2>
-        <p>Cambie de empresa en un clic y lleve los libros de cada una. Sus clientes le dan acceso, y lo pueden quitar
-          cuando quieran.</p>
+        <h2 id="titulo-contadores">Atienda a todos sus clientes desde una sola cuenta</h2>
+        <p class="parrafo">Cambie de empresa en un clic y lleve los libros de cada una. Sus clientes le dan acceso, y lo
+          pueden quitar cuando quieran.</p>
         <ul class="lista-check">
           <li>Libro diario y mayor, balance de comprobación y cierres de mes</li>
           <li>Resumen de IVA y borrador de la declaración D-104</li>
           <li>Libros de ventas y compras listos para revisar</li>
-          <li>Inscriba también a las empresas que facturan en otro sistema cargando sus XML de Hacienda</li>
+          <li>También las empresas que facturan en otro sistema: cargue sus XML de Hacienda</li>
         </ul>
         <a class="boton primario" href="/panel/#/registro">Crear mi cuenta de contador</a>
       </div>
-      <div class="pasos">
-        <h3>Cómo empezar</h3>
-        <ol>
-          <li><strong>Cree su cuenta</strong><span>Con su correo, o con Google o Microsoft.</span></li>
-          <li><strong>Conecte Hacienda</strong><span>Cargue la llave criptográfica y el usuario del API de comprobantes.</span></li>
-          <li><strong>Emita</strong><span>Haga su primera factura y siga el estado en el tablero.</span></li>
-        </ol>
+      <div class="tarjeta-empresas" aria-hidden="true">
+        <div class="te-cabeza"><strong>Mis empresas</strong><span>Diciembre</span></div>
+        <ul>
+          <li><span class="avatar a1">PS</span><span class="nombre">Panadería del Sol<small>Comprobantes al día</small></span><span class="estado ok">Al día</span></li>
+          <li><span class="avatar a2">TV</span><span class="nombre">Taller Vargas<small>14 por contabilizar</small></span><span class="estado espera">Revisar</span></li>
+          <li><span class="avatar a3">CM</span><span class="nombre">Consultora Mora<small>Mes cerrado</small></span><span class="estado ok">Cerrado</span></li>
+          <li><span class="avatar a4">FL</span><span class="nombre">Ferretería La Unión<small>D-104 lista</small></span><span class="estado ok">Listo</span></li>
+        </ul>
+        <p class="te-pie">Nombres de ejemplo</p>
       </div>
     </div>
   </section>
 
-  <section id="api" class="seccion">
+  <!-- ============ Cómo empezar ============ -->
+  <section class="seccion alterna" aria-labelledby="titulo-pasos">
+    <div class="contenedor">
+      <div class="cabeza-seccion centrada">
+        <p class="etiqueta">Cómo empezar</p>
+        <h2 id="titulo-pasos">Factura en tres pasos</h2>
+      </div>
+      <ol class="pasos">
+        <li><span class="num">1</span><h3>Cree su cuenta</h3><p>Con su correo, o con Google o Microsoft. Toma un par de minutos.</p></li>
+        <li><span class="num">2</span><h3>Conecte Hacienda</h3><p>Cargue su llave criptográfica y el usuario del API de comprobantes. Le guiamos paso a paso.</p></li>
+        <li><span class="num">3</span><h3>Emita</h3><p>Haga su primera factura y vea en el tablero cuando Hacienda la acepta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ API ============ -->
+  <section id="api" class="seccion oscura" aria-labelledby="titulo-api">
     <div class="contenedor dos-columnas">
       <div>
-        <p class="etiqueta">Conexión por API</p>
-        <h2>Conecte su sistema y nosotros nos encargamos de Hacienda</h2>
-        <p>Su punto de venta, su ERP, su tienda en línea o una hoja de cálculo nos envían los datos en JSON. Nosotros
-          armamos el XML, lo firmamos, lo enviamos a Hacienda, damos seguimiento al estado y le avisamos.</p>
-        <ul class="lista-check">
+        <p class="etiqueta clara">Conexión por API</p>
+        <h2 id="titulo-api">Conecte su sistema y nosotros nos encargamos de Hacienda</h2>
+        <p class="parrafo">Su punto de venta, su ERP, su tienda en línea o una hoja de cálculo nos envían los datos en JSON.
+          Armamos el XML, lo firmamos, lo enviamos, damos seguimiento al estado y le avisamos.</p>
+        <ul class="lista-check clara">
           <li>Una llave de acceso por empresa</li>
           <li>Avisos firmados (webhooks) cuando Hacienda responde</li>
           <li>Reintentos automáticos si Hacienda no está disponible</li>
+          <li>Complemento para WooCommerce y flujo listo para n8n</li>
         </ul>
       </div>
-      <pre class="codigo" aria-label="Ejemplo de llamada a la API"><code><span class="c">POST</span> /api/v1/facturas
-X-API-Key: fcr_••••••••
+      <div class="codigo-marco">
+        <div class="codigo-barra"><i></i><i></i><i></i><span>POST /api/v1/facturas</span></div>
+<pre class="codigo" aria-label="Ejemplo de llamada a la API"><code><span class="k">X-API-Key:</span> fcr_••••••••
 
 {
-  "tipo_documento": "01",
-  "referencia_externa": "VENTA-000123",
-  "receptor": {
-    "tipo_identificacion": "01",
-    "numero_identificacion": "112345678",
-    "correo": "cliente@example.com"
+  <span class="k">"tipo_documento"</span>: <span class="s">"01"</span>,
+  <span class="k">"referencia_externa"</span>: <span class="s">"VENTA-000123"</span>,
+  <span class="k">"receptor"</span>: {
+    <span class="k">"tipo_identificacion"</span>: <span class="s">"01"</span>,
+    <span class="k">"numero_identificacion"</span>: <span class="s">"112345678"</span>,
+    <span class="k">"correo"</span>: <span class="s">"cliente@example.com"</span>
   },
-  "productos": [{
-    "codigo_cabys": "8312900000000",
-    "descripcion": "Consultoría",
-    "cantidad": "1",
-    "unidad_medida": "Sp",
-    "precio_unitario": "50000",
-    "codigo_tarifa_iva": "08"
-  }],
-  "medios_pago": [{ "tipo": "06" }]
+  <span class="k">"productos"</span>: [{
+    <span class="k">"codigo_cabys"</span>: <span class="s">"8312900000000"</span>,
+    <span class="k">"descripcion"</span>: <span class="s">"Consultoría"</span>,
+    <span class="k">"cantidad"</span>: <span class="s">"1"</span>,
+    <span class="k">"precio_unitario"</span>: <span class="s">"50000"</span>,
+    <span class="k">"codigo_tarifa_iva"</span>: <span class="s">"08"</span>
+  }]
 }
 
-<span class="c">→ 202</span> { "clave": "50623…", "estado": "PENDIENTE" }</code></pre>
+<span class="ok">→ 202</span> { <span class="k">"clave"</span>: <span class="s">"50623…"</span>, <span class="k">"estado"</span>: <span class="s">"PENDIENTE"</span> }</code></pre>
+      </div>
     </div>
   </section>
 
-  <section class="llamado">
+  <!-- ============ Precios (del panel del administrador) ============ -->
+  <section id="precios" class="seccion" aria-labelledby="titulo-precios">
     <div class="contenedor">
+      <div class="cabeza-seccion centrada">
+        <p class="etiqueta">Precios</p>
+        <h2 id="titulo-precios">Pague solo por lo que usa</h2>
+        <p class="sub">Paquetes prepago de documentos: cada comprobante enviado a Hacienda gasta uno y los reintentos no
+          se cobran. Los servicios mensuales se pagan aparte, en una sola factura al mes.</p>
+      </div>
+
+      <div class="precios-vacio" id="precios-vacio">
+        <p>Vea los precios vigentes al crear su cuenta. La prueba gratis no le cobra nada.</p>
+        <a class="boton primario" href="/panel/#/registro">Crear cuenta gratis</a>
+      </div>
+
+      <div id="precios-planes" hidden>
+        <h3 class="subtitulo-precios">Paquetes de documentos</h3>
+        <div class="planes" id="lista-planes"></div>
+      </div>
+      <div id="precios-mensuales" hidden>
+        <h3 class="subtitulo-precios">Servicios mensuales</h3>
+        <div class="mensuales" id="lista-mensuales"></div>
+      </div>
+      <p class="nota-precios" id="nota-precios" hidden></p>
+    </div>
+  </section>
+
+  <!-- ============ Opiniones (aprobadas por el administrador) ============ -->
+  <section id="opiniones" class="seccion alterna" hidden aria-labelledby="titulo-opiniones">
+    <div class="contenedor">
+      <div class="cabeza-seccion centrada">
+        <p class="etiqueta">Opiniones</p>
+        <h2 id="titulo-opiniones">Lo que dicen quienes ya lo usan</h2>
+        <p class="sub" id="resumen-opiniones"></p>
+      </div>
+      <div class="opiniones" id="lista-opiniones"></div>
+      <p class="centro"><a class="enlace-flecha" href="/panel/#/opinion">¿Ya usa Conta Abi? Deje su opinión</a></p>
+    </div>
+  </section>
+
+  <!-- ============ Preguntas ============ -->
+  <section id="preguntas" class="seccion" aria-labelledby="titulo-preguntas">
+    <div class="contenedor angosto">
+      <div class="cabeza-seccion centrada">
+        <p class="etiqueta">Preguntas frecuentes</p>
+        <h2 id="titulo-preguntas">Resolvemos sus dudas</h2>
+      </div>
+      <div class="preguntas">
+        <details>
+          <summary>¿Qué necesito para empezar a facturar?</summary>
+          <p>Su llave criptográfica (el archivo .p12) con su PIN, y el usuario y la contraseña del API de comprobantes.
+            Los dos se sacan en el sitio de Hacienda (ATV). El sistema le explica paso a paso cómo obtenerlos.</p>
+        </details>
+        <details>
+          <summary>¿Tengo que instalar algo?</summary>
+          <p>No. Funciona en el navegador, en la computadora, la tablet o el celular.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se cobra?</summary>
+          <p>Compra paquetes de documentos por adelantado: cada comprobante que se firma y se envía a Hacienda gasta uno,
+            y los reintentos no cuentan. Los servicios mensuales (sistema en línea, contabilidad o cuenta de contador) se
+            cobran aparte, en una factura el día 1 de cada mes. Se paga por SINPE o transferencia.</p>
+        </details>
+        <details>
+          <summary>¿Puedo probar antes de pagar?</summary>
+          <p>Sí. Al crear su cuenta tiene una prueba gratis y puede hacer sus primeras facturas en el ambiente de pruebas de Hacienda.</p>
+        </details>
+        <details>
+          <summary>Soy contador, ¿cómo funciona?</summary>
+          <p>Crea su cuenta de contador y sus clientes le dan acceso a su empresa (y se lo pueden quitar cuando quieran).
+            Para las empresas que facturan en otro sistema, carga sus XML de Hacienda y lleva la contabilidad igual.</p>
+        </details>
+        <details>
+          <summary>¿Mis datos están seguros?</summary>
+          <p>La llave criptográfica y las contraseñas de Hacienda se guardan cifradas, el acceso admite verificación en
+            dos pasos y cada empresa ve únicamente su información.</p>
+        </details>
+        <details>
+          <summary>¿Puedo conectar mi tienda o mi sistema?</summary>
+          <p>Sí, por API en JSON. Hay un complemento para WooCommerce y un flujo para n8n listos para usar.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Llamado final ============ -->
+  <section class="llamado">
+    <div class="contenedor llamado-in">
       <h2>Empiece hoy con la prueba gratis</h2>
       <p>Cree su cuenta en un par de minutos y haga sus primeras facturas en el ambiente de pruebas de Hacienda.</p>
-      <a class="boton blanco grande" href="/panel/#/registro">Crear cuenta</a>
+      <div class="botones centro">
+        <a class="boton blanco grande" href="/panel/#/registro">Crear mi cuenta</a>
+        <a class="boton contorno grande" href="/panel/#/login">Ya tengo cuenta</a>
+      </div>
+      <p class="contacto" id="contacto-ventas" hidden></p>
     </div>
   </section>
 
@@ -190,13 +411,27 @@ X-API-Key: fcr_••••••••
 
 <footer class="pie">
   <div class="contenedor pie-grid">
-    <div class="marca-pie">
-      <img src="/panel/img/icono.svg" alt="" width="24" height="24"> Conta Abi
+    <div>
+      <a class="marca" href="/"><img src="/panel/img/icono.svg" alt="" width="28" height="28"><span>Conta Abi</span></a>
+      <p class="suave">Facturación electrónica y contabilidad para Costa Rica.</p>
     </div>
+    <nav aria-label="Producto">
+      <h2>Producto</h2>
+      <a href="#funciones">Funciones</a>
+      <a href="#contadores">Para contadores</a>
+      <a href="#api">Conexión por API</a>
+      <a href="#precios">Precios</a>
+    </nav>
+    <nav aria-label="Cuenta">
+      <h2>Cuenta</h2>
+      <a href="/panel/#/registro">Crear cuenta</a>
+      <a href="/panel/#/login">Ingresar</a>
+      <a href="/panel/#/opinion">Dejar mi opinión</a>
+    </nav>
     <nav aria-label="Legal">
+      <h2>Legal</h2>
       <a href="/panel/legal/terminos.html">Términos del servicio</a>
       <a href="/panel/legal/privacidad.html">Privacidad</a>
-      <a href="/panel/#/login">Ingresar</a>
     </nav>
   </div>
 </footer>

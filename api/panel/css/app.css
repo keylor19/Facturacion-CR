@@ -589,3 +589,14 @@ tbody tr:hover td { background: rgba(234, 241, 253, .55); }
 .proveedor:hover { background: #f6f8fc; }
 .logo-proveedor { width: 20px; height: 20px; flex: none; }
 .login-inscribirse { display: grid; gap: 8px; justify-items: start; }
+
+/* ---------- Sitio web (comentarios y promociones) ---------- */
+.badge.APROBADO { background: var(--verde-claro); color: var(--verde); }
+.acciones-fila { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.filtros-chip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filtros-chip button { border-radius: 999px; }
+.filtros-chip button.activo { background: var(--azul); border-color: var(--azul); color: #fff; }
+.filtros-chip .contador { margin-left: 6px; padding: 0 7px; border-radius: 999px; background: rgba(0, 0, 0, .08); font-size: 12px; }
+.filtros-chip button.activo .contador { background: rgba(255, 255, 255, .25); }
+.comentario-admin .estrellas { color: #d99a00; letter-spacing: 1px; margin-top: 2px; }
+.texto-comentario { white-space: pre-line; margin: 10px 0; }
