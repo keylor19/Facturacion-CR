@@ -19,7 +19,7 @@ services:
     # Solo accesible desde el propio servidor: exponer al exterior a través de
     # NGINX/Caddy con HTTPS.
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${API_PUERTO:-8000}:8000"
 
   worker:
     <<: *app

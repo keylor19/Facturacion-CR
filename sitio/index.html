@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conta Abi — Facturación electrónica y contabilidad para Costa Rica</title>
+  <meta name="description" content="Emita y reciba comprobantes electrónicos 4.4 ante Hacienda, lleve la contabilidad de sus empresas y conecte cualquier sistema por API.">
+  <link rel="icon" href="/panel/img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/sitio.css">
+  <meta name="theme-color" content="#0f2f5c">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="/">
+      <img src="/panel/img/icono.svg" alt="" width="30" height="30">
+      Conta Abi
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#contadores">Para contadores</a>
+      <a href="#api">Conexión por API</a>
+    </nav>
+    <div class="acciones">
+      <a class="boton fantasma" href="/panel/#/login">Ingresar</a>
+      <a class="boton primario" href="/panel/#/registro">Crear cuenta</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="portada">
+    <div class="contenedor portada-grid">
+      <div>
+        <p class="etiqueta">Comprobantes electrónicos versión 4.4</p>
+        <h1>Facturación electrónica y contabilidad, en un solo lugar</h1>
+        <p class="entrada">Emita y reciba comprobantes ante el Ministerio de Hacienda, lleve la contabilidad de sus
+          empresas y conecte su punto de venta o su ERP. Para empresas y para contadores en Costa Rica.</p>
+        <div class="botones">
+          <a class="boton primario grande" href="/panel/#/registro">Empezar la prueba gratis</a>
+          <a class="boton claro grande" href="/panel/#/login">Ya tengo cuenta</a>
+        </div>
+        <p class="nota">Sin instalar nada: funciona en el navegador, en la computadora o en el celular.</p>
+      </div>
+
+      <div class="muestra" aria-hidden="true">
+        <div class="tarjeta-factura">
+          <div class="tf-cabeza">
+            <span class="tf-tipo">Factura electrónica</span>
+            <span class="estado ok">Aceptada por Hacienda</span>
+          </div>
+          <p class="tf-clave">Clave 50601…0001</p>
+          <ul class="tf-lineas">
+            <li><span>Servicios contables</span><span>₡85 000,00</span></li>
+            <li><span>IVA 13 %</span><span>₡11 050,00</span></li>
+            <li class="total"><span>Total</span><span>₡96 050,00</span></li>
+          </ul>
+          <div class="tf-pie">
+            <span>PDF y XML enviados al cliente</span>
+          </div>
+        </div>
+        <div class="tarjeta-mini">
+          <span class="punto"></span> Factura de proveedor recibida por correo y aceptada
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="franja" aria-label="Cumplimiento">
+    <div class="contenedor franja-items">
+      <span>Estructura 4.4 de Hacienda</span>
+      <span>Firma digital XAdES-EPES</span>
+      <span>Validación contra los XSD oficiales</span>
+      <span>Consulta de CABYS y contribuyentes</span>
+    </div>
+  </section>
+
+  <section id="funciones" class="seccion">
+    <div class="contenedor">
+      <h2>Todo lo que su empresa necesita para facturar</h2>
+      <p class="sub">Desde la primera factura hasta la declaración del IVA.</p>
+      <div class="rejilla">
+        <article class="funcion">
+          <h3>Todos los comprobantes</h3>
+          <p>Factura, tiquete, notas de crédito y débito, factura de compra, de exportación y recibo electrónico de pago.
+            Con exoneraciones, otros cargos y todas las tarifas de IVA.</p>
+        </article>
+        <article class="funcion">
+          <h3>Facturas de proveedores</h3>
+          <p>Las facturas que le llegan por correo se reciben solas. Usted las acepta o rechaza y el sistema le avisa a
+            Hacienda.</p>
+        </article>
+        <article class="funcion">
+          <h3>Punto de venta y proformas</h3>
+          <p>Cobre en caja, haga proformas y cotizaciones, y repita facturas cada mes de forma automática.</p>
+        </article>
+        <article class="funcion">
+          <h3>Contabilidad incluida</h3>
+          <p>Catálogo NIIF para PYMES, asientos automáticos desde los comprobantes, balance general, estado de
+            resultados y borrador de la D-104.</p>
+        </article>
+        <article class="funcion">
+          <h3>Inventario y clientes</h3>
+          <p>Productos con su código CABYS, combos, descuentos, cuentas por cobrar y estados de cuenta.</p>
+        </article>
+        <article class="funcion">
+          <h3>Seguridad</h3>
+          <p>Su llave criptográfica y sus contraseñas de Hacienda se guardan cifradas. Cada empresa ve solo lo suyo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contadores" class="seccion alterna">
+    <div class="contenedor dos-columnas">
+      <div>
+        <p class="etiqueta">Para contadores</p>
+        <h2>Atienda a todos sus clientes desde una sola cuenta</h2>
+        <p>Cambie de empresa en un clic y lleve los libros de cada una. Sus clientes le dan acceso, y lo pueden quitar
+          cuando quieran.</p>
+        <ul class="lista-check">
+          <li>Libro diario y mayor, balance de comprobación y cierres de mes</li>
+          <li>Resumen de IVA y borrador de la declaración D-104</li>
+          <li>Libros de ventas y compras listos para revisar</li>
+          <li>Inscriba también a las empresas que facturan en otro sistema cargando sus XML de Hacienda</li>
+        </ul>
+        <a class="boton primario" href="/panel/#/registro">Crear mi cuenta de contador</a>
+      </div>
+      <div class="pasos">
+        <h3>Cómo empezar</h3>
+        <ol>
+          <li><strong>Cree su cuenta</strong><span>Con su correo, o con Google o Microsoft.</span></li>
+          <li><strong>Conecte Hacienda</strong><span>Cargue la llave criptográfica y el usuario del API de comprobantes.</span></li>
+          <li><strong>Emita</strong><span>Haga su primera factura y siga el estado en el tablero.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="api" class="seccion">
+    <div class="contenedor dos-columnas">
+      <div>
+        <p class="etiqueta">Conexión por API</p>
+        <h2>Conecte su sistema y nosotros nos encargamos de Hacienda</h2>
+        <p>Su punto de venta, su ERP, su tienda en línea o una hoja de cálculo nos envían los datos en JSON. Nosotros
+          armamos el XML, lo firmamos, lo enviamos a Hacienda, damos seguimiento al estado y le avisamos.</p>
+        <ul class="lista-check">
+          <li>Una llave de acceso por empresa</li>
+          <li>Avisos firmados (webhooks) cuando Hacienda responde</li>
+          <li>Reintentos automáticos si Hacienda no está disponible</li>
+        </ul>
+      </div>
+      <pre class="codigo" aria-label="Ejemplo de llamada a la API"><code><span class="c">POST</span> /api/v1/facturas
+X-API-Key: fcr_••••••••
+
+{
+  "tipo_documento": "01",
+  "referencia_externa": "VENTA-000123",
+  "receptor": {
+    "tipo_identificacion": "01",
+    "numero_identificacion": "112345678",
+    "correo": "cliente@example.com"
+  },
+  "productos": [{
+    "codigo_cabys": "8312900000000",
+    "descripcion": "Consultoría",
+    "cantidad": "1",
+    "unidad_medida": "Sp",
+    "precio_unitario": "50000",
+    "codigo_tarifa_iva": "08"
+  }],
+  "medios_pago": [{ "tipo": "06" }]
+}
+
+<span class="c">→ 202</span> { "clave": "50623…", "estado": "PENDIENTE" }</code></pre>
+    </div>
+  </section>
+
+  <section class="llamado">
+    <div class="contenedor">
+      <h2>Empiece hoy con la prueba gratis</h2>
+      <p>Cree su cuenta en un par de minutos y haga sus primeras facturas en el ambiente de pruebas de Hacienda.</p>
+      <a class="boton blanco grande" href="/panel/#/registro">Crear cuenta</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-grid">
+    <div class="marca-pie">
+      <img src="/panel/img/icono.svg" alt="" width="24" height="24"> Conta Abi
+    </div>
+    <nav aria-label="Legal">
+      <a href="/panel/legal/terminos.html">Términos del servicio</a>
+      <a href="/panel/legal/privacidad.html">Privacidad</a>
+      <a href="/panel/#/login">Ingresar</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

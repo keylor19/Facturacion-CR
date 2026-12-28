@@ -6,7 +6,7 @@
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * WC requires at least: 7.0
- * Text Domain: facturacion-cr
+ * Text Domain: conta-abi
  * License: GPLv2 or later
  *
  * Cómo funciona:
@@ -21,8 +21,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-final class Facturacion_CR {
-    const OPCION = 'facturacion_cr_ajustes';
+final class Conta_Abi {
+    const OPCION = 'conta_abi_ajustes';
     const META_CABYS = '_fcr_cabys';
     const META_TARIFA = '_fcr_tarifa_iva';
     const META_CEDULA = '_fcr_cedula';
@@ -60,11 +60,11 @@ final class Facturacion_CR {
     /* ---------- Ajustes (WooCommerce → Conta Abi) ---------- */
 
     public function menu() {
-        add_submenu_page('woocommerce', 'Conta Abi', 'Conta Abi', 'manage_woocommerce', 'facturacion-cr', array($this, 'pagina_ajustes'));
+        add_submenu_page('woocommerce', 'Conta Abi', 'Conta Abi', 'manage_woocommerce', 'conta-abi', array($this, 'pagina_ajustes'));
     }
 
     public function registrar_ajustes() {
-        register_setting('facturacion_cr', self::OPCION, array('sanitize_callback' => array($this, 'limpiar_ajustes')));
+        register_setting('conta_abi', self::OPCION, array('sanitize_callback' => array($this, 'limpiar_ajustes')));
     }
 
     public function limpiar_ajustes($v) {
@@ -86,7 +86,7 @@ final class Facturacion_CR {
                 esc_attr($nombre), esc_html($etiqueta), esc_attr(self::OPCION), esc_attr($valor), esc_attr($tipo), esc_html($ayuda));
         };
         echo '<div class="wrap"><h1>Conta Abi</h1><form method="post" action="options.php">';
-        settings_fields('facturacion_cr');
+        settings_fields('conta_abi');
         echo '<table class="form-table">';
         $campo('url', 'Dirección del servicio', $a['url'], 'Ej.: https://facturas.suproveedor.com/api/v1');
         $campo('api_key', 'API key', $a['api_key'], 'La que le entregó su proveedor (empieza con fcr_).', 'password');
@@ -135,7 +135,7 @@ final class Facturacion_CR {
     /* ---------- CABYS e IVA por producto ---------- */
 
     public function pestana_producto($tabs) {
-        $tabs['facturacion_cr'] = array('label' => 'Conta Abi', 'target' => 'fcr_datos_producto', 'priority' => 80);
+        $tabs['conta_abi'] = array('label' => 'Conta Abi', 'target' => 'fcr_datos_producto', 'priority' => 80);
         return $tabs;
     }
 
@@ -294,7 +294,7 @@ final class Facturacion_CR {
 
 add_action('plugins_loaded', function () {
     if (class_exists('WooCommerce')) {
-        Facturacion_CR::iniciar();
+        Conta_Abi::iniciar();
     }
 });
 

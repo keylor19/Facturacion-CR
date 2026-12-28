@@ -4,7 +4,7 @@ Emite automáticamente la factura o el tiquete electrónico de cada pedido de la
 
 ## Instalar
 
-1. Comprima la carpeta `facturacion-cr` en un `.zip`.
+1. Comprima la carpeta `conta-abi` en un `.zip`.
 2. En WordPress: **Plugins → Añadir nuevo → Subir plugin** y elija el `.zip`. Actívelo.
 3. En **WooCommerce → Conta Abi** llene:
    - **Dirección del servicio**: `https://SU-DOMINIO/api/v1`

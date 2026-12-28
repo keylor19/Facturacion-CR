@@ -313,6 +313,18 @@ def test_produccion_valida_configuracion_segura():
             _prod(**cambios)
 
 
+def test_produccion_con_el_panel_en_otro_servidor():
+    """Sin el panel en la API, hace falta saber dónde está el panel y permitirle usar la API."""
+    separado = dict(SERVIR_PANEL=False, URL_PANEL="https://panel.miempresa.cr/panel")
+    assert _prod(**separado).URL_PANEL == "https://panel.miempresa.cr/panel"
+    with pytest.raises(ValueError, match="URL_PANEL"):
+        _prod(SERVIR_PANEL=False)
+    with pytest.raises(ValueError, match="URL_PANEL"):
+        _prod(SERVIR_PANEL=False, URL_PANEL="http://panel.miempresa.cr/panel")
+    with pytest.raises(ValueError, match="CORS_ORIGINS"):
+        _prod(**separado, CORS_ORIGINS="https://otro.miempresa.cr")
+
+
 def test_login_inexistente_y_bloqueado_mismo_mensaje(db, emisor, app_client):
     usuarios.crear_usuario(db, "ana@contadores.cr", "Ana", PASSWORD, False, emisor.id)
     for _ in range(5):

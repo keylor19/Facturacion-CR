@@ -38,7 +38,48 @@ las 39 tablas en [docs/esquema-base-de-datos.docx](docs/esquema-base-de-datos.do
 3. **Usuario y contraseña del API** de comprobantes (distintos en pruebas y producción).
 4. Código de actividad económica y códigos **CABYS** de sus productos.
 
-## 2. Instalación
+## 2. Instalación rápida (un comando)
+
+Necesita **Docker Desktop** (abierto), **Git** y **Node.js 18 o más nuevo**. No hace falta `npm install`.
+
+```bash
+git clone https://github.com/keylor19/Facturacion-CR.git conta-abi
+cd conta-abi
+npm run instalar
+```
+
+`npm run instalar` pregunta dónde se instala (esta computadora, VPS del API o VPS del sitio),
+crea el `.env` con secretos nuevos, descarga los XSD de Hacienda, arranca todo, espera a que
+responda y le ofrece crear su usuario administrador. En la computadora quedan:
+
+| | Dirección |
+|---|---|
+| Página de promoción | http://localhost:8080/ |
+| Panel | http://localhost:8080/panel/ (también en http://localhost:8000/panel/) |
+| API y su documentación | http://localhost:8000/api/v1 · http://localhost:8000/docs |
+
+El API y el sitio corren como **dos proyectos de Docker separados**, igual que en los dos VPS:
+si uno se cae o se apaga, el otro sigue. Pruébelo con `npm run sitio:detener` o `npm run api:detener`.
+
+| Comando | Qué hace |
+|---|---|
+| `npm start` / `npm run detener` | Enciende / apaga todo (los datos se conservan) |
+| `npm run estado` | Qué corre y si responde |
+| `npm run logs` · `npm run logs sitio` | Registros del API · del sitio |
+| `npm run usuario` | Crea un usuario administrador del panel |
+| `npm run actualizar` | `git pull` y reconstruye |
+| `npm run usar-supabase -- "postgresql://..."` | Pasa la base de datos a Supabase |
+| `npm run usar-base-local` | Vuelve a la base de datos de la computadora |
+| `npm run ayuda` | Todos los comandos y la instalación sin preguntas |
+
+Si los puertos 8000 u 8080 están ocupados: `npm run instalar -- --puerto-api=8100 --puerto-sitio=8180`
+(o `API_PUERTO` y `SITIO_PUERTO` en `.env`).
+
+**En los VPS** se usa el mismo comando ([docs/despliegue.md](docs/despliegue.md), parte B):
+en el del API elija la opción 2 (pide los dos dominios y la cadena de Supabase) y en el del sitio
+la opción 3 (pide los dos dominios; ese servidor no guarda ningún secreto).
+
+### Instalación manual (sin Node)
 ```bash
 cp .env.example .env
 docker compose run --rm --no-deps api python -m api.cli generar-master-key   # -> MASTER_KEY en .env
@@ -50,6 +91,7 @@ docker compose up -d --build                                      # aplica migra
 - **Respalde `MASTER_KEY`**: sin ella no se pueden leer los certificados guardados.
 - Con `AMBIENTE=prod` la aplicación no arranca si la configuración es insegura.
 - En producción la API se publica con Caddy y HTTPS (`docker-compose.prod.yml`, límite de 6 MB por solicitud). Ver [docs/despliegue.md](docs/despliegue.md).
+- La página de promoción (`sitio/`) y el panel pueden ir en **otro servidor** sin secretos (`docker-compose.sitio.yml`, con `SERVIR_PANEL=false` en la API). Ver [docs/despliegue.md](docs/despliegue.md), parte B.
 
 Documentación interactiva (solo en stag): `http://localhost:8000/docs`
 

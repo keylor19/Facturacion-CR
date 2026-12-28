@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from api.models.database import Registro, Usuario, get_db
 from api.models.schemas import PATRON_ACTIVIDAD, TipoIdentificacion
 from api.security import Principal, autenticar
-from api.services import administracion, auditoria, correo, limites, oauth, registro, usuarios
+from api.services import administracion, auditoria, correo, enlaces, limites, oauth, registro, usuarios
 from config.settings import get_settings
 
 router = APIRouter(prefix="/api/v1/registro", tags=["inscripción en línea"])
@@ -125,7 +125,7 @@ def inscribir_empresa(payload: EmpresaRequest, request: Request, principal: Prin
 # --- Google y Microsoft ---------------------------------------------------------------------------
 
 def _al_panel(fragmento: str) -> RedirectResponse:
-    respuesta = RedirectResponse(f"/panel/#/{fragmento}", status_code=303)
+    respuesta = RedirectResponse(f"{enlaces.url_panel(absoluta=False)}/#/{fragmento}", status_code=303)
     respuesta.delete_cookie(oauth.COOKIE, path="/api/v1/auth/oauth")
     return respuesta
 

@@ -18,6 +18,7 @@ from api.routes import (
     administracion, auth, borradores, buzon, cajas, callback, catalogo, cobros, compras, contabilidad, emisores,
     empresa, facturas, hacienda, health, publico, recepcion, recurrentes, registro, reportes, saldo, servicios,
 )
+from api.services import enlaces
 from config.settings import get_settings
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -68,7 +69,9 @@ if settings.cors_origins:
         allow_origins=settings.cors_origins,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Content-Type", "X-API-Key", "X-Emisor-Id", "Authorization"],
-        expose_headers=["X-Documentos-Disponibles", "Retry-After", "X-Requiere-Servicio"],
+        # El panel en otro dominio solo puede leer los encabezados que se listan aquí
+        expose_headers=["X-Documentos-Disponibles", "Retry-After", "X-Requiere-Servicio", "X-Requiere-2FA"],
+        max_age=600,
     )
 
 app.include_router(auth.router)
@@ -98,9 +101,12 @@ app.include_router(administracion.router)
 app.include_router(callback.router)
 app.include_router(health.router)
 
-app.mount("/panel", StaticFiles(directory=PANEL_DIR, html=True), name="panel")
+if settings.SERVIR_PANEL:
+    # Un solo servidor (y desarrollo): la API también entrega el panel
+    app.mount("/panel", StaticFiles(directory=PANEL_DIR, html=True), name="panel")
 
 
 @app.get("/", include_in_schema=False)
 def inicio():
-    return RedirectResponse("/panel/")
+    # Con el panel en otro servidor, quien abra la dirección de la API llega al panel
+    return RedirectResponse(f"{enlaces.url_panel(absoluta=False)}/")

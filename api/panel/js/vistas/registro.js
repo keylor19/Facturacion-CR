@@ -1,5 +1,5 @@
 // Autoservicio: crear la cuenta (Google, Microsoft o correo), confirmar el correo e inscribir la empresa.
-import { api, sesion } from '../api.js';
+import { api, sesion, urlApi } from '../api.js';
 import { h, vaciar, campo, opciones, conBoton, toast, aviso } from '../dom.js';
 import { selectorUbicacion } from '../ubicacion.js';
 import { TIPOS_IDENTIFICACION } from '../catalogos.js';
@@ -58,7 +58,7 @@ export function botonesProveedores(tipo = () => 'empresa', separador = 'o con su
     type: 'button', class: `proveedor ${p}`,
     onclick: () => {
       const t = tipo();
-      if (t) location.href = `/api/v1/auth/oauth/${p}/inicio?tipo=${t}`;
+      if (t) location.href = urlApi(`/api/v1/auth/oauth/${p}/inicio?tipo=${t}`);
     },
   }, logo(p), `Continuar con ${NOMBRE_PROVEEDOR[p]}`)), separador ? h('p', { class: 'separador' }, separador) : null);
 }

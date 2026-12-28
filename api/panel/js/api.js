@@ -1,4 +1,8 @@
 // Cliente de la API: sesión, empresa activa y manejo de errores.
+import { API_URL } from './config.js';
+
+// Dirección completa de la API (la API puede estar en otro servidor que el panel)
+export const urlApi = (ruta = '') => `${API_URL || window.location.origin}${ruta}`;
 
 export const sesion = {
   get token() { return sessionStorage.getItem('token'); },
@@ -39,7 +43,7 @@ export async function api(ruta, { method = 'GET', body, form, raw = false, conEm
 
   let r;
   try {
-    r = await fetch(`/api/v1${ruta}`, { method, headers, body: cuerpo });
+    r = await fetch(urlApi(`/api/v1${ruta}`), { method, headers, body: cuerpo });
   } catch {
     throw new ApiError('No se pudo conectar con el servidor', 0);
   }

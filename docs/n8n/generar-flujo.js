@@ -1,10 +1,10 @@
-// Genera flujo-facturacion-cr.json (flujo de n8n listo para importar). Edite este archivo
+// Genera flujo-conta-abi.json (flujo de n8n listo para importar). Edite este archivo
 // en lugar del JSON y vuelva a generarlo: node docs/n8n/generar-flujo.js
 const fs = require('fs');
 
 const BASE = 'https://SU-DOMINIO/api/v1';
-const CRED_API = { httpHeaderAuth: { id: 'facturacion-cr-api', name: 'Conta Abi (API key)' } };
-const CRED_WEBHOOK = { httpHeaderAuth: { id: 'facturacion-cr-webhooks', name: 'Conta Abi (clave de mis webhooks)' } };
+const CRED_API = { httpHeaderAuth: { id: 'conta-abi-api', name: 'Conta Abi (API key)' } };
+const CRED_WEBHOOK = { httpHeaderAuth: { id: 'conta-abi-webhooks', name: 'Conta Abi (clave de mis webhooks)' } };
 
 let contador = 0;
 const uid = () => `f4c7a000-0000-4000-8000-${String(++contador).padStart(12, '0')}`;
@@ -356,6 +356,6 @@ const flujo = {
   nodes, connections, active: false, settings: { executionOrder: 'v1' }, pinData: {},
   meta: { templateCredsSetupCompleted: false },
 };
-const salida = process.argv[2] || require('path').join(__dirname, 'flujo-facturacion-cr.json');
+const salida = process.argv[2] || require('path').join(__dirname, 'flujo-conta-abi.json');
 fs.writeFileSync(salida, `${JSON.stringify(flujo, null, 2)}\n`);
 console.log(`${nodes.length} nodos, ${Object.keys(connections).length} conexiones → ${salida}`);

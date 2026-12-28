@@ -5,7 +5,7 @@ electrónica** (Hacienda v4.4): su sistema, un chatbot, una tienda en línea o u
 ERP emiten por medio de n8n sin tocar XML, firmas ni Hacienda.
 
 Incluye un flujo listo para importar, probado contra el servicio:
-[`n8n/flujo-facturacion-cr.json`](n8n/flujo-facturacion-cr.json).
+[`n8n/flujo-conta-abi.json`](n8n/flujo-conta-abi.json).
 
 | Sección del flujo | URL en n8n | Para qué |
 |---|---|---|
@@ -33,7 +33,7 @@ La API key es como una contraseña: guárdela solo en las credenciales de n8n.
 
 ## 2. Instalar el flujo (5 minutos)
 
-1. Abra `flujo-facturacion-cr.json` con un editor de texto y **reemplace
+1. Abra `flujo-conta-abi.json` con un editor de texto y **reemplace
    `SU-DOMINIO` por el dominio del servicio** (un solo "Reemplazar todo").
 2. En n8n cree dos credenciales de tipo **Header Auth** con estos nombres
    exactos, para que el flujo las tome solo al importarlo:
@@ -45,7 +45,7 @@ La API key es como una contraseña: guárdela solo en las credenciales de n8n.
 
    La segunda protege las URLs del flujo: su sistema debe enviar el header
    `X-Clave` en cada llamada; sin él n8n responde 403.
-3. **Workflows → Import from File** → `flujo-facturacion-cr.json`. Si algún
+3. **Workflows → Import from File** → `flujo-conta-abi.json`. Si algún
    nodo muestra la credencial en rojo, ábralo y elija la credencial correcta.
 4. Para los avisos (sección 8): en el nodo **Verificar firma** pegue el secreto
    del webhook y agregue `NODE_FUNCTION_ALLOW_BUILTIN=crypto` a las variables de

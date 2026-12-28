@@ -53,6 +53,25 @@ def _confirmar(app_client, correos):
     return app_client.post("/api/v1/registro/confirmar", json={"token": token})
 
 
+def test_panel_en_otro_servidor(db, app_client, correos, monkeypatch):
+    """Con el panel en otro dominio, los enlaces y las vueltas de Google/Microsoft llevan a ese dominio."""
+    from config.settings import get_settings
+    from api.services import enlaces
+    assert enlaces.url_panel(absoluta=False) == "/panel"
+    assert enlaces.url_panel() == "https://facturas.example.com/panel"
+
+    monkeypatch.setattr(get_settings(), "URL_PANEL", "https://contaabi.cr/panel/")
+    assert enlaces.url_panel() == enlaces.url_panel(absoluta=False) == "https://contaabi.cr/panel"
+    # Google sin configurar: vuelve al panel con el error, en el dominio del panel
+    r = app_client.get("/api/v1/auth/oauth/google/inicio", follow_redirects=False)
+    assert r.headers["location"] == "https://contaabi.cr/panel/#/oauth-error/no_disponible"
+    assert app_client.get("/", follow_redirects=False).headers["location"] == "https://contaabi.cr/panel/"
+    # El correo de confirmación de la cuenta también apunta al panel
+    _abrir_inscripcion(db)
+    assert app_client.post("/api/v1/registro", json=_cuenta()).status_code == 201
+    assert "https://contaabi.cr/panel/#/confirmar/" in correos[-1].get_content()
+
+
 def test_inscripcion_cerrada(db, app_client, correos):
     _abrir_inscripcion(db, abierta=False)
     assert app_client.get("/api/v1/registro").json()["disponible"] is False

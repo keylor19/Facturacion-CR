@@ -31,6 +31,16 @@ def url_base() -> str:
     return (s.URL_PUBLICA or s.CALLBACK_BASE_URL).rstrip("/")
 
 
+def url_panel(absoluta: bool = True) -> str:
+    """Dirección del panel web: URL_PANEL si está en otro servidor; si no, /panel de la misma API.
+
+    absoluta=False sirve para redirigir dentro del mismo servidor (no depende de URL_PUBLICA)."""
+    s = get_settings()
+    if s.URL_PANEL:
+        return s.URL_PANEL.rstrip("/")
+    return f"{url_base()}/panel" if absoluta else "/panel"
+
+
 def url_pdf(factura_id: str) -> str:
     return f"{url_base()}/api/v1/publico/comprobantes/{factura_id}/{firma(factura_id)}/pdf"
 

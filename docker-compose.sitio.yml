@@ -1,0 +1,34 @@
+# Servidor del SITIO y el PANEL (VPS aparte de la API). Solo archivos estáticos con HTTPS:
+# no lleva base de datos, ni MASTER_KEY, ni certificados de Hacienda.
+#
+#   docker compose -f docker-compose.sitio.yml up -d --build
+#
+# Variables (en el .env de ESE servidor, que no lleva ningún secreto):
+#   SITIO_DOMINIO=contaabi.cr               dominio del sitio (Caddy saca el certificado HTTPS solo)
+#   API_URL=https://api.contaabi.cr         dirección de la API, sin / al final
+#
+# Probarlo en la computadora, con la API en http://localhost:8000:
+#   SITIO_DOMINIO=:80 SITIO_PUERTO_HTTP=8080 API_URL=http://localhost:8000 \
+#     docker compose -f docker-compose.sitio.yml up -d --build      -> http://localhost:8080
+#   (y en el .env de la API: CORS_ORIGINS=http://localhost:8080)
+name: contaabi-sitio
+
+services:
+  sitio:
+    build:
+      context: .
+      dockerfile: deploy/sitio/Dockerfile
+    restart: unless-stopped
+    environment:
+      SITIO_DOMINIO: ${SITIO_DOMINIO:?Defina SITIO_DOMINIO (p. ej. contaabi.cr)}
+      API_URL: ${API_URL:?Defina API_URL (p. ej. https://api.contaabi.cr)}
+    ports:
+      - "${SITIO_PUERTO_HTTP:-80}:80"
+      - "${SITIO_PUERTO_HTTPS:-443}:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

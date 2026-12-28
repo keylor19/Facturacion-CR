@@ -50,7 +50,7 @@
       "webhookId": "f4c7a000-0000-4000-8000-000000000003",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-webhooks",
+          "id": "conta-abi-webhooks",
           "name": "Conta Abi (clave de mis webhooks)"
         }
       }
@@ -126,7 +126,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -165,7 +165,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -264,7 +264,7 @@
       "webhookId": "f4c7a000-0000-4000-8000-000000000015",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-webhooks",
+          "id": "conta-abi-webhooks",
           "name": "Conta Abi (clave de mis webhooks)"
         }
       }
@@ -307,7 +307,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -350,7 +350,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -419,7 +419,7 @@
       "webhookId": "f4c7a000-0000-4000-8000-000000000022",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-webhooks",
+          "id": "conta-abi-webhooks",
           "name": "Conta Abi (clave de mis webhooks)"
         }
       }
@@ -452,7 +452,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -521,7 +521,7 @@
       "webhookId": "f4c7a000-0000-4000-8000-000000000028",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-webhooks",
+          "id": "conta-abi-webhooks",
           "name": "Conta Abi (clave de mis webhooks)"
         }
       }
@@ -551,7 +551,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -605,7 +605,7 @@
       "webhookId": "f4c7a000-0000-4000-8000-000000000033",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-webhooks",
+          "id": "conta-abi-webhooks",
           "name": "Conta Abi (clave de mis webhooks)"
         }
       }
@@ -637,7 +637,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -753,7 +753,7 @@
       "webhookId": "f4c7a000-0000-4000-8000-000000000042",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-webhooks",
+          "id": "conta-abi-webhooks",
           "name": "Conta Abi (clave de mis webhooks)"
         }
       }
@@ -832,7 +832,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -931,7 +931,7 @@
       "webhookId": "f4c7a000-0000-4000-8000-000000000053",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-webhooks",
+          "id": "conta-abi-webhooks",
           "name": "Conta Abi (clave de mis webhooks)"
         }
       }
@@ -974,7 +974,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -1028,7 +1028,7 @@
       "webhookId": "f4c7a000-0000-4000-8000-000000000058",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-webhooks",
+          "id": "conta-abi-webhooks",
           "name": "Conta Abi (clave de mis webhooks)"
         }
       }
@@ -1058,7 +1058,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }
@@ -1169,7 +1169,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "facturacion-cr-api",
+          "id": "conta-abi-api",
           "name": "Conta Abi (API key)"
         }
       }

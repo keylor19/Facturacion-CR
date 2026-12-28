@@ -85,6 +85,13 @@ class Settings(BaseSettings):
     # (vacío = la misma de CALLBACK_BASE_URL)
     URL_PUBLICA: str = ""
 
+    # --- Panel web ---
+    # SERVIR_PANEL=true: la API también entrega el panel en /panel/ (un solo servidor, y desarrollo).
+    # Con el panel en otro servidor: SERVIR_PANEL=false, URL_PANEL con la dirección del panel
+    # (p. ej. https://contaabi.cr/panel) y el origen del panel en CORS_ORIGINS (https://contaabi.cr).
+    SERVIR_PANEL: bool = True
+    URL_PANEL: str = ""
+
     # --- Entrar con Google o Microsoft (vacío = no se ofrece ese botón) ---
     GOOGLE_CLIENT_ID: str = ""
     GOOGLE_CLIENT_SECRET: str = ""
@@ -194,6 +201,12 @@ class Settings(BaseSettings):
             errores.append("Las API_KEYS deben tener al menos 32 caracteres")
         if "*" in self.cors_origins:
             errores.append("CORS_ORIGINS no puede ser '*' en producción")
+        if not self.SERVIR_PANEL:
+            panel = urlparse(self.URL_PANEL)
+            if panel.scheme != "https" or not panel.netloc:
+                errores.append("Con SERVIR_PANEL=false, URL_PANEL debe ser la dirección https del panel")
+            elif f"{panel.scheme}://{panel.netloc}" not in self.cors_origins:
+                errores.append(f"Agregue {panel.scheme}://{panel.netloc} a CORS_ORIGINS para que el panel pueda usar la API")
 
         if errores:
             raise ValueError("Configuración inválida para producción: " + "; ".join(errores))

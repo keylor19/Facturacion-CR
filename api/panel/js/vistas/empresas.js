@@ -1,6 +1,6 @@
 // Empresas cliente (administrador): lista con alertas y ficha por pestañas (saldo, compras, documentos,
 // certificado y credenciales de Hacienda, datos, integración por API, usuarios).
-import { abrir, api, sesion } from '../api.js';
+import { abrir, api, sesion, urlApi } from '../api.js';
 import { h, vaciar, fecha, tabla, modal, conBoton, toast, campo, opciones, aviso, dinero, badge, alCompletarCedula, avisoContribuyente, avisoNoInscrito, limpiarIdentificacion, TIPOS } from '../dom.js';
 import { MEDIOS_PAGO, TIPOS_IDENTIFICACION } from '../catalogos.js';
 import { selectorUbicacion } from '../ubicacion.js';
@@ -161,7 +161,7 @@ function dialogoVender(e, planes, ajustes, alTerminar) {
 
 // Texto listo para entregar al cliente con todo lo que necesita su sistema para conectarse
 function datosConexion(e, llave) {
-  const base = `${window.location.origin}/api/v1`;
+  const base = urlApi('/api/v1');
   const texto = [
     `Conexión a la API de Conta Abi — ${e.nombre} (${e.numero_identificacion})`,
     '',
@@ -169,7 +169,7 @@ function datosConexion(e, llave) {
     `API key:   ${llave}`,
     'Header:    X-API-Key: <API key>',
     `Ambiente:  ${e.ambiente === 'prod' ? 'Producción' : 'Pruebas (sandbox de Hacienda)'}`,
-    `Documentación interactiva: ${window.location.origin}/docs`,
+    `Documentación interactiva: ${urlApi('/docs')}`,
     '',
     'Ejemplo (emitir una factura):',
     `curl -X POST ${base}/facturas \\`,

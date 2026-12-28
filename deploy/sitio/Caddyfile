@@ -1,0 +1,47 @@
+# Servidor del sitio de promoción (/) y del panel web (/panel/).
+# Solo archivos estáticos: no guarda secretos ni se conecta a la base de datos.
+# El panel le habla a la API en otro servidor ({$API_URL}).
+{$SITIO_DOMINIO} {
+	encode gzip
+
+	root * /srv/sitio
+
+	# Encabezados de seguridad para todo el sitio
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+
+	# Panel: solo puede conectarse a sí mismo y a la API. Sin scripts en línea.
+	@panel path /panel /panel/*
+	header @panel {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' {$API_URL}; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		# Los archivos no llevan versión en el nombre: siempre se revisa si cambiaron
+		Cache-Control "no-cache"
+	}
+	redir /panel /panel/ 308
+
+	# Sitio de promoción: no usa JavaScript
+	@sitio not path /panel /panel/*
+	header @sitio {
+		Content-Security-Policy "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		Cache-Control "public, max-age=300"
+	}
+
+	# Para el monitoreo del servidor
+	respond /salud 200
+
+	file_server
+
+	handle_errors {
+		respond "{err.status_code} {err.status_text}" {err.status_code}
+	}
+
+	log {
+		output stdout
+	}
+}

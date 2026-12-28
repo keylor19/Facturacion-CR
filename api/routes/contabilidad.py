@@ -145,8 +145,8 @@ def _avisar_al_dueno(e: Emisor, contador: str, correo_contador: str) -> None:
     try:
         correo.enviar(correo.mensaje_simple(
             e.correo, f"Un contador ahora lleva la contabilidad de {e.nombre}",
-            f"{contador} ({correo_contador}) empezó a llevar la contabilidad de {e.nombre} en el sistema de facturación "
-            "electrónica: puede ver sus comprobantes, asientos e impuestos, pero no facturar ni cambiar nada.\n\n"
+            f"{contador} ({correo_contador}) empezó a llevar la contabilidad de {e.nombre} en Conta Abi: "
+            "puede ver sus comprobantes, asientos e impuestos, pero no facturar ni cambiar nada.\n\n"
             "Si usted no lo autorizó, quítele el acceso en el panel: Configuración → Usuarios → Contadores con acceso."))
     except correo.CorreoError:
         pass

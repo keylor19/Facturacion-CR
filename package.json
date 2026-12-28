@@ -1,0 +1,27 @@
+{
+  "name": "conta-abi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conta Abi: facturación electrónica de Costa Rica. Instalación y manejo con Docker.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "instalar": "node scripts/conta.mjs instalar",
+    "start": "node scripts/conta.mjs iniciar",
+    "iniciar": "node scripts/conta.mjs iniciar",
+    "detener": "node scripts/conta.mjs detener",
+    "reiniciar": "node scripts/conta.mjs reiniciar",
+    "estado": "node scripts/conta.mjs estado",
+    "logs": "node scripts/conta.mjs logs",
+    "usuario": "node scripts/conta.mjs usuario",
+    "actualizar": "node scripts/conta.mjs actualizar",
+    "api:iniciar": "node scripts/conta.mjs iniciar api",
+    "api:detener": "node scripts/conta.mjs detener api",
+    "sitio:iniciar": "node scripts/conta.mjs iniciar sitio",
+    "sitio:detener": "node scripts/conta.mjs detener sitio",
+    "usar-supabase": "node scripts/conta.mjs usar-supabase",
+    "usar-base-local": "node scripts/conta.mjs usar-base-local",
+    "ayuda": "node scripts/conta.mjs ayuda"
+  }
+}
