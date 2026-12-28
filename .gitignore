@@ -1,5 +1,8 @@
 # Secretos: NUNCA versionar
 .env
+# Copias que deja "npm run abrir-conexion" (el archivo cifrado conexion.conta-abi sí se sube)
+.env.*
+!.env.example
 certs/
 *.p12
 *.pfx

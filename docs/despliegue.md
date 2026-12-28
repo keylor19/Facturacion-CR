@@ -171,13 +171,26 @@ y ejecute `npm run reiniciar`.
 
 ### A.8 Llevarlo a otra computadora con los mismos datos
 
-El archivo `.env` **no** se sube a Git (tiene los secretos). Si quiere que la otra computadora use
-la misma base de Supabase:
+El `.env` **no** se sube a Git, pero va **cifrado** en el archivo `conexion.conta-abi`, que sí
+viaja con el proyecto. Se abre con la **frase clave** (16 caracteres), que solo tiene usted.
 
 1. Descargue el proyecto (A.2).
-2. Copie su `.env` a la carpeta del proyecto por un medio seguro (memoria USB o gestor de
-   contraseñas; **no** por correo ni WhatsApp). Debe ser la **misma `MASTER_KEY`**.
-3. Ejecute `npm run instalar`. Al ver que ya hay un `.env`, lo usa tal cual.
+2. Ejecute `npm run instalar`. Al ver `conexion.conta-abi` le pide la frase clave, crea el
+   `.env` (con la misma base de Supabase y la misma `MASTER_KEY`) y arranca todo.
+
+Si cambia algo del `.env` (por ejemplo la contraseña de Supabase), en la computadora donde lo
+cambió ejecute `npm run guardar-conexion`, haga commit de `conexion.conta-abi` y súbalo.
+
+| | |
+|---|---|
+| Cifrado | AES-256-GCM con llave derivada por scrypt (N=2^17, r=8, p=1); sal e IV nuevos en cada guardado |
+| Sin la frase | No se puede leer. Si el archivo se altera, no abre |
+| Si pierde la frase | El archivo no se recupera: copie el `.env` a mano y cree uno nuevo con `npm run guardar-conexion` |
+| Servidores sin pantalla | `CONTA_ABI_CLAVE='frase' npm run abrir-conexion` |
+| Empezar de cero aunque exista el archivo | `npm run instalar -- --nuevo` |
+
+Guarde la frase en su gestor de contraseñas. **Nunca** la escriba en el repositorio ni la mande
+por correo o WhatsApp.
 
 ---
 

@@ -1,0 +1,15 @@
+{
+  "formato": "conta-abi-conexion",
+  "version": 1,
+  "kdf": "scrypt",
+  "N": 131072,
+  "r": 8,
+  "p": 1,
+  "sal": "UXheWV5r21Wi/VLTNMx5ww==",
+  "cifrado": "aes-256-gcm",
+  "iv": "HgEP0SkhBNlN3NVM",
+  "etiqueta": "8/Dc70GQYE2GuTMkE7FFTg==",
+  "datos": "/tnsdBdFJF+XRBUIEce3xVGGHhrsDkK1LyebKR9YzKguErJ1upDJ/FFqeAT89LabLWl8xW0O/4OgTGbK/zAA78FQD/Sw1tqLHTNaGZwSoENV9thKaGA/kpkaE4CqN7oZMAIjG+3mQKiJJ8soQzntYynR4E69cP2WcUQMe+bS5IsGOX5T4VB0FMZN/E15mhRQLrgrqYvx8rZz5UQhJmQviCstI2nFxqVEHL56SBkgkmBWWq2GZgPfkA7FWsIBgvMu0es1nBDfMg+2fGvtRlvBQwAK4AehceeoxGoFUmLLgIulzAebusOaRMFazuKm1Q4cCUnc+iXbM4w8SFOyE6R7TejDwbGaf2eVDrqcK38PoEzJlJFuPtxKwfQ8mmVG+YmO8brwxIrmUfQY2PaPi/gUSmdSGy3TrJP48hUqsspUYBSwhY9gVMoFhRZDkvd0mdIfc8dmSQKZzteCEN4dB/DUUm/0KJJwgC+HJ35FhNs0pkGnkp1N6BXzZ5/8RqNj7UqSMZMgOWiKYtyaZ0OqQTyRU1c4SxrxFxy109eXOYKoGfki8T3OB2dDK6JMpX3PeLbHtYElywjJa4bVrqcWWx11n+ofc6jiMY9moGoZZav7nmATJOth3mSniEpu6VqZHSKOJiqybew2b5gBAyWQ/TkXucqw/LzyjjVz6FEiny3rP1wfQu51mx0aRtOkwM4RD26iWp8VD6sgGUIo4TJQlcpSe4EF9LIofiO0NWWXTslPDFG1j8Upz+nG1vOobyNrRJPUlN7F2ZOr5cG7fnGe+CfD/7d8bb9nVQyJ3KMC8wAVGRJga4nQGmtIPovbxK7/6j+w4Yv/px7N3VeLvquB6KzHEwhNNpxGFrvtShBgoOrkih9IvwNjEgjkASei4rJTIVM7j7lf6I4oJFUqvfLI5PgXdneXlO+OII74SU2/9K27TUNKHh2yaYkl8iGEXtZjxvl6qiU2HWmVK7hqySF3oODfwW4dAGeemJ702Po5uV/sxPR12zTFq2NygNpTW/cvByBcMwMjP37VVvs2dLyDe0liTghsmQbM6xH564iRBCWw6l9kmQsrVe3/V4gpqMhlZafBmr3GHRFOYyK9xFpMXd6ZTtOTkVXUGu7Q8lxh4trflGJpg21yVsEbQ5fnPtBUHmdwOSOqhqWSDFaWGiARJ6EIRrplvg+q4JdQwou/rCQs2tYpE2S7HLr0Dcsd7VmcGFqRI56IqVoT/PZWlv36l8W29wSu6p2Q6kEptvzLHuw4OnqoGbGf2ZGrg5PovjUuoG8fzg8adjcFXCtG2cTkXnQx7Txn+SnOb1C1+CwHCvjaw/hQCM3XzVIIKu4H5OVRshkCqGcMMm1zFOpB1vMU5ngdQ/3GMz4I78soVwz6cEQqilTyej/HDBw895c/dlqFTq+SvjyRcdtLnTNLmKmXNMEeon4v67VtlpYayETBjIwSButCok1OKj0eo50zVesURAXA5eW9piK5IuIocnrHDx3/x2kNC03aPG67npCuAMGBjWSiVQUbq0XZ9oojWRKP9dpWz0jQksoJG8PBczASDxyEwAEhBDDusX3fImc1KBoNxw8cd3yumdNWybRm6c2UxlnwsLIWapDMeZDsmBayOnHcLbnXkvIy8AkeL58cl3IK8m/NZI/li++Sy8Wtx8rTjXTg8q9rZ/ZXwW5K2iVAJftuB/oeZf8weLI+Bn6itGjKb74/SckBrF2sNB84EWVWlphEiVbLZhMMTbYPgvJTcyJmp6A4JgRDux2qUUdC3Yv0hnz15ekznE/3VsOzZeVtz5M8W32zWgg5qFe2Vc0SNcX2Ix1vWOethcCUn+Aa+9Pqr6+9N95sGOsUR+1bz8J+WiFA4cunhWWnmQZ+anKmEfmFMB8vQpObp6rJqpZ98P3v6UMyXNWUQtULaLD/gSPMmg3lm2KFMovJZUKTR4uo5Da6rJCIUrYl01xlgmM/zKKJHoHjfUoHEw7kPud59pa2TEfxDJPK",
+  "creado": "2026-12-28",
+  "nota": "Configuración de Conta Abi cifrada. Se abre con: npm run abrir-conexion (pide la frase clave)."
+}

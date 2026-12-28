@@ -130,6 +130,11 @@ class Usuario(Base):
     las empresas; si no, queda restringido a emisor_id.
     """
     __tablename__ = "usuarios"
+    # Una cuenta de Google/Microsoft solo puede estar ligada a un usuario (migración 0022)
+    __table_args__ = (
+        Index("uq_usuario_oauth", "oauth_proveedor", "oauth_sub", unique=True,
+              postgresql_where=text("oauth_sub IS NOT NULL")),
+    )
 
     id = Column(UUID(as_uuid=False), primary_key=True, default=gen_uuid)
     email = Column(String(160), nullable=False, unique=True)

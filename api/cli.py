@@ -123,9 +123,10 @@ def main(argv=None):
                 print("Emisor no encontrado", file=sys.stderr)
                 return 1
             u = crear_usuario(db, args.email, args.nombre, password, bool(args.admin), args.emisor)
+            email = u.email   # leerlo antes de cerrar la sesión (después el objeto ya no se puede consultar)
         finally:
             db.close()
-        print(f"Usuario creado: {u.email}. Ingrese al panel en /panel/")
+        print(f"Usuario creado: {email}. Ingrese al panel en /panel/")
         return 0
 
     if args.comando == "descargar-xsd":

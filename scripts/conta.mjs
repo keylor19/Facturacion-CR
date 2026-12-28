@@ -15,10 +15,13 @@
 
 import { spawnSync, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, readdirSync, copyFileSync, chmodSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline/promises';
+import {
+  ARCHIVO_CONEXION, ErrorConexion, cifrar, descifrar, iguales, pedirFrase, validarFrase,
+} from './conexion-segura.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(RAIZ);
@@ -296,6 +299,65 @@ function completarEnvLocal(env) {
   }
 }
 
+// ---------- archivo único de conexión (cifrado) ----------
+const RUTA_CONEXION = join(RAIZ, ARCHIVO_CONEXION);
+
+function escribirEnvPrivado(texto) {
+  writeFileSync(ARCHIVO_ENV, texto, { mode: 0o600 });
+  try { chmodSync(ARCHIVO_ENV, 0o600); } catch { /* Windows */ }
+}
+
+async function guardarConexion() {
+  const env = exigirEnv();
+  titulo(`Guardando la configuración cifrada en ${ARCHIVO_CONEXION}`);
+  if (modo(env) !== 'sitio' && baseLocal(env.valores)) {
+    aviso('Este .env usa la base de datos de esta computadora, no Supabase: en otra computadora se creará una base vacía.');
+  }
+  if (existsSync(RUTA_CONEXION)) aviso(`Ya existe ${ARCHIVO_CONEXION}: se reemplaza con el .env actual.`);
+  try {
+    const frase = await pedirFrase('Frase clave (mínimo 16 caracteres)');
+    validarFrase(frase);
+    if (!process.env.CONTA_ABI_CLAVE && !iguales(frase, await pedirFrase('Repítala'))) salir('Las frases no coinciden.');
+    writeFileSync(RUTA_CONEXION, cifrar(env.texto, frase));
+    // Comprobación: se vuelve a abrir antes de dar por bueno el archivo
+    if (descifrar(readFileSync(RUTA_CONEXION, 'utf8'), frase) !== env.texto) salir('La comprobación del archivo falló.');
+  } catch (e) {
+    if (e instanceof ErrorConexion) salir(e.message);
+    throw e;
+  }
+  ok(`Creé ${ARCHIVO_CONEXION} (AES-256-GCM, llave por scrypt). Se puede subir a git: sin la frase no se lee.`);
+  aviso('Guarde la frase clave en su gestor de contraseñas. Si la pierde, este archivo no se puede abrir.');
+  aviso(`Si cambia algo del .env (p. ej. la contraseña de Supabase), ejecute de nuevo: npm run guardar-conexion`);
+}
+
+async function abrirConexion({ preguntarSiHayEnv = true } = {}) {
+  if (!existsSync(RUTA_CONEXION)) salir(`No encontré ${ARCHIVO_CONEXION} en la carpeta del proyecto.`);
+  titulo(`Abriendo ${ARCHIVO_CONEXION}`);
+  if (existsSync(ARCHIVO_ENV) && preguntarSiHayEnv) {
+    const r = (await preguntar('Ya hay un .env. ¿Reemplazarlo? (se guarda una copia) (s/n)', 'n')).toLowerCase();
+    if (!r.startsWith('s')) return false;
+  }
+  let texto;
+  for (let intento = 1; ; intento++) {
+    try {
+      texto = descifrar(readFileSync(RUTA_CONEXION, 'utf8'), await pedirFrase('Frase clave de Conta Abi'));
+      break;
+    } catch (e) {
+      if (!(e instanceof ErrorConexion)) throw e;
+      if (intento >= 3 || process.env.CONTA_ABI_CLAVE || !process.stdin.isTTY) salir(e.message);
+      fallo(e.message);
+    }
+  }
+  if (existsSync(ARCHIVO_ENV)) {
+    const copia = `.env.respaldo-${new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14)}`;
+    copyFileSync(ARCHIVO_ENV, join(RAIZ, copia));
+    aviso(`Guardé el .env anterior como ${copia}`);
+  }
+  escribirEnvPrivado(texto);
+  ok('Creé .env desde el archivo cifrado');
+  return true;
+}
+
 // ---------- comandos ----------
 function exigirEnv() {
   const env = leerEnv();
@@ -406,6 +468,9 @@ async function instalar(o) {
   if (leerEnv()) {
     ok('Ya hay un .env: lo uso (bórrelo si quiere empezar de cero)');
     completarEnvLocal(leerEnv());
+  } else if (existsSync(RUTA_CONEXION) && !o.nuevo && !o._.includes('--nuevo')) {
+    ok(`Encontré ${ARCHIVO_CONEXION}: con la frase clave se conecta a la misma base y configuración`);
+    await abrirConexion({ preguntarSiHayEnv: false });
   } else {
     await crearEnv(o);
   }
@@ -510,6 +575,10 @@ Conta Abi — comandos (escríbalos en la carpeta del proyecto)
   npm run usar-supabase -- "postgresql://..."   Cambia la base de datos a Supabase
   npm run usar-base-local                       Vuelve a la base de datos de esta computadora
 
+  npm run guardar-conexion  Guarda el .env cifrado en ${ARCHIVO_CONEXION} (se sube a git)
+  npm run abrir-conexion    Crea el .env desde ese archivo (pide la frase clave)
+  (npm run instalar lo abre solo si no hay .env; --nuevo para empezar con una configuración nueva)
+
 Instalar sin preguntas:
   npm run instalar -- --modo=local [--supabase="postgresql://..."] [--puerto-api=8000] [--puerto-sitio=8080]
   npm run instalar -- --modo=api   --api=api.contaabi.cr --sitio=contaabi.cr --supabase="postgresql://..."
@@ -547,5 +616,7 @@ switch (comando) {
   }
   case 'usar-supabase': await usarSupabase(exigirEnv(), o._[0]); break;
   case 'usar-base-local': await usarBaseLocal(exigirEnv()); break;
+  case 'guardar-conexion': await guardarConexion(); break;
+  case 'abrir-conexion': await abrirConexion(); break;
   default: ayuda();
 }

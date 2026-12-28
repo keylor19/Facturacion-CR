@@ -22,6 +22,9 @@
     "sitio:detener": "node scripts/conta.mjs detener sitio",
     "usar-supabase": "node scripts/conta.mjs usar-supabase",
     "usar-base-local": "node scripts/conta.mjs usar-base-local",
-    "ayuda": "node scripts/conta.mjs ayuda"
+    "ayuda": "node scripts/conta.mjs ayuda",
+    "guardar-conexion": "node scripts/conta.mjs guardar-conexion",
+    "abrir-conexion": "node scripts/conta.mjs abrir-conexion",
+    "prueba:conexion": "node --test tests/js/conexion-segura.test.mjs"
   }
 }

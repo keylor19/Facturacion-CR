@@ -43,11 +43,13 @@ las 39 tablas en [docs/esquema-base-de-datos.docx](docs/esquema-base-de-datos.do
 Necesita **Docker Desktop** (abierto), **Git** y **Node.js 18 o más nuevo**. No hace falta `npm install`.
 
 ```bash
-git clone https://github.com/keylor19/Facturacion-CR.git conta-abi
+git clone https://gitlab.com/proyecto-contable/conta_abi.git conta-abi
 cd conta-abi
 npm run instalar
 ```
 
+Si el proyecto trae `conexion.conta-abi`, `npm run instalar` solo pide la **frase clave** y queda
+conectado a la misma base de Supabase (ver [docs/despliegue.md](docs/despliegue.md), A.8). Si no,
 `npm run instalar` pregunta dónde se instala (esta computadora, VPS del API o VPS del sitio),
 crea el `.env` con secretos nuevos, descarga los XSD de Hacienda, arranca todo, espera a que
 responda y le ofrece crear su usuario administrador. En la computadora quedan:
@@ -70,6 +72,8 @@ si uno se cae o se apaga, el otro sigue. Pruébelo con `npm run sitio:detener` o
 | `npm run actualizar` | `git pull` y reconstruye |
 | `npm run usar-supabase -- "postgresql://..."` | Pasa la base de datos a Supabase |
 | `npm run usar-base-local` | Vuelve a la base de datos de la computadora |
+| `npm run guardar-conexion` | Cifra el `.env` en `conexion.conta-abi` (se sube a git; se abre con la frase clave) |
+| `npm run abrir-conexion` | Crea el `.env` desde `conexion.conta-abi` (`npm run instalar` lo hace solo) |
 | `npm run ayuda` | Todos los comandos y la instalación sin preguntas |
 
 Si los puertos 8000 u 8080 están ocupados: `npm run instalar -- --puerto-api=8100 --puerto-sitio=8180`
