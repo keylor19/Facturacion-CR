@@ -467,13 +467,13 @@ async function instalar(o) {
   titulo('Configuración (.env)');
   if (leerEnv()) {
     ok('Ya hay un .env: lo uso (bórrelo si quiere empezar de cero)');
-    completarEnvLocal(leerEnv());
   } else if (existsSync(RUTA_CONEXION) && !o.nuevo && !o._.includes('--nuevo')) {
     ok(`Encontré ${ARCHIVO_CONEXION}: con la frase clave se conecta a la misma base y configuración`);
     await abrirConexion({ preguntarSiHayEnv: false });
   } else {
     await crearEnv(o);
   }
+  completarEnvLocal(leerEnv());
   const env = leerEnv();
   const m = modo(env);
 
@@ -593,6 +593,7 @@ const o = opciones(resto);
 switch (comando) {
   case 'instalar': await instalar(o); break;
   case 'iniciar': {
+    completarEnvLocal(exigirEnv());
     const env = exigirEnv();
     if (await iniciar(env, o._[0])) direcciones(env); else process.exitCode = 1;
     break;
